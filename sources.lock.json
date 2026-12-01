@@ -3103,10 +3103,9 @@
       "08684b65babf20efb8edfabf2578160aea4814f426314fb6c4b896fffc5b7a9c"
     ],
     "rejectedIssue": 89,
-    "rejectedPublishedAt": "2026-12-01T02:58:20Z",
+    "rejectedPublishedAt": "2026-12-01T02:58:19.000Z",
     "rejectedTags": [],
-    "readmeCommit": "fcdf5360f8cec589e8d0f348d2c2840759791066",
-    "rejectedResolved": "2026-12-01T07:19:30.504Z"
+    "readmeCommit": "fcdf5360f8cec589e8d0f348d2c2840759791066"
   },
   "discord_channel_push": {
     "repoId": 1452247385,
