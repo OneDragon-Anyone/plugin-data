@@ -2820,7 +2820,7 @@
   "mys_checkin": {
     "repoId": 1446451406,
     "repo": "idk500/zzzod-plugin-mys-checkin",
-    "maxVersionCode": 7,
+    "maxVersionCode": 12,
     "releases": {
       "v0.1.1": {
         "version": "0.1.1",
@@ -3048,14 +3048,45 @@
           },
           "apps": []
         }
-      }
-    },
-    "rejected": {
+      },
       "v0.4.0": {
-        "code": "id_mismatch",
-        "message": "FACTORY_MISSING mys_checkin/factory.py; CONST_MISSING mys_checkin/const.py; INVALID_APP_ID '' (const APP_ID must be a string literal); ID_MISMATCH APP_ID '' != expected 'mys_checkin'"
+        "version": "0.4.0",
+        "versionCode": 12,
+        "commit": "20eb25c3b519183c618af3bf48a818c4086baf7a",
+        "assetId": "RA_kwDOVjcYzs4wm6wN",
+        "assetName": "mys_checkin.zip",
+        "size": 242186,
+        "sha256": "9ce6504c128e6a2486bcaacc252a5e154c9f0eefeb9fbb0821284645d8b21356",
+        "verifiedAt": "2026-12-01T07:19:30.504Z",
+        "hasAppSetting": true,
+        "cover": "mys_checkin-12.png",
+        "manifest": {
+          "id": "mys_checkin",
+          "name": "米游社签到",
+          "summary": "一条龙运行时顺便完成米游社每日签到：游戏签到领福利（绝区零/原神/星穹铁道/崩坏3）+ 米游币打卡，可选库街区（鸣潮/战双）。内核为 DailyCheckIn 单文件工具（MIT），state.json 当日防重签，stoken 自动续期 cookie_token。结果三态如实上报（完成/未启用跳过/失败）；登录态失效时弹出登录助手让用户当场重登，倒计时自动关闭不阻塞一条龙。仅手机号验证码登录（GUI 设置页内登录，号码不落盘）。",
+          "version": "0.4.0",
+          "versionCode": 12,
+          "cover": "assets/ui/cover.png",
+          "defaultGroup": true,
+          "needNotify": true,
+          "author": {
+            "name": "idk500",
+            "url": "https://github.com/idk500"
+          },
+          "homepage": "https://github.com/idk500/zzzod-plugin-mys-checkin",
+          "risk": [
+            "automation"
+          ],
+          "compatibility": {
+            "minAppVersion": "0.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          },
+          "apps": []
+        }
       }
     },
+    "rejected": {},
     "cnbDownloads": 17,
     "revokedIssue": 32,
     "revokedNotified": [
@@ -3073,10 +3104,9 @@
     ],
     "rejectedIssue": 89,
     "rejectedPublishedAt": "2026-12-01T02:58:20Z",
-    "rejectedTags": [
-      "v0.4.0"
-    ],
-    "readmeCommit": "fcdf5360f8cec589e8d0f348d2c2840759791066"
+    "rejectedTags": [],
+    "readmeCommit": "fcdf5360f8cec589e8d0f348d2c2840759791066",
+    "rejectedResolved": "2026-12-01T07:19:30.504Z"
   },
   "discord_channel_push": {
     "repoId": 1452247385,
