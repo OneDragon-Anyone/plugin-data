@@ -8,7 +8,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "e3e6a402060efe3179db7c119918d806db78ca48",
-        "assetId": 671325236,
+        "assetId": "RA_kwDOVUUpVs4oA5w0",
         "assetName": "life_on_line.zip",
         "size": 8118,
         "sha256": "33fae1e5fcc8a011b969212d0763bc2167a8f65a220ef48f5cbdee89e018d7ef",
@@ -44,7 +44,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "424f18d7bb64df410d1349a335283854359f643e",
-        "assetId": 701795809,
+        "assetId": "RA_kwDOVUUpVs4p1I3h",
         "assetName": "life_on_line.zip",
         "size": 155076,
         "sha256": "c0063598a635ade68cb8babe66322e98e7812549f89205a0257b01813d0adf81",
@@ -79,7 +79,8 @@
       }
     },
     "rejected": {},
-    "cnbDownloads": 160
+    "cnbDownloads": 160,
+    "readmeCommit": "424f18d7bb64df410d1349a335283854359f643e"
   },
   "music_game_26": {
     "repoId": 1244891200,
@@ -90,7 +91,7 @@
         "version": "1.1.0",
         "versionCode": 2,
         "commit": "4e0bcdce9d3d5c31b6a1798fb9702920da6bbae0",
-        "assetId": 669797426,
+        "assetId": "RA_kwDOSjOIQM4n7Ewy",
         "assetName": "music_game_26.zip",
         "size": 14083,
         "sha256": "ac90e49b3dd5eb289542083d043fa5dcf27bc5e45433d28828890eccb5168425",
@@ -125,7 +126,8 @@
       }
     },
     "rejected": {},
-    "cnbDownloads": 81
+    "cnbDownloads": 81,
+    "readmeCommit": "4e0bcdce9d3d5c31b6a1798fb9702920da6bbae0"
   },
   "demo_plugin": {
     "repoId": 1431540916,
@@ -215,7 +217,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "19022845f125fdef0d4c558dab7dc954d6d18572",
-        "assetId": 672403221,
+        "assetId": "RA_kwDOVV18_84oFA8V",
         "assetName": "inventory_scan.zip",
         "size": 561866,
         "sha256": "c465deb194888392f4a01aa8ab4a9cf1013428c6a2ae7d2c6a4e85dad00e7199",
@@ -251,7 +253,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "c01754b1d6de9b117db6c2589fad5192df55b1ad",
-        "assetId": 672444210,
+        "assetId": "RA_kwDOVV18_84oFK8y",
         "assetName": "inventory_scan.zip",
         "size": 561837,
         "sha256": "f0a04b0e77e198df421a6760e7e272eacf7d33c0c6c44a62cf7eade040de9d0b",
@@ -287,7 +289,7 @@
         "version": "1.0.3",
         "versionCode": 4,
         "commit": "031384e6072f5b2b2a0c11be3791a63155bd2777",
-        "assetId": 672629570,
+        "assetId": "RA_kwDOVV18_84oF4NC",
         "assetName": "inventory_scan.zip",
         "size": 562354,
         "sha256": "4995d322381a258d78277e1bcb7bd0dbe7239905e218fe67b500fe187134f35e",
@@ -323,7 +325,7 @@
         "version": "1.0.4",
         "versionCode": 5,
         "commit": "d37165d570049f8d801edeeb3bbb3f93497826bd",
-        "assetId": 672728538,
+        "assetId": "RA_kwDOVV18_84oGQXa",
         "assetName": "inventory_scan.zip",
         "size": 562524,
         "sha256": "9119c7e0ec6eb2bbefc1dde2de1993d42183e652c613cdca025ec5059c88ee99",
@@ -359,7 +361,7 @@
         "version": "1.0.5",
         "versionCode": 6,
         "commit": "8f43c9acaa17e33b6367ee12797f8e932c006ca5",
-        "assetId": 672746805,
+        "assetId": "RA_kwDOVV18_84oGU01",
         "assetName": "inventory_scan.zip",
         "size": 562525,
         "sha256": "52f3b79b2099f2193e9e153d6f5213af9d680fa1c4fc92f58ec57fe816e74128",
@@ -395,7 +397,7 @@
         "version": "1.0.6",
         "versionCode": 7,
         "commit": "0aee7eaa4cfaee3bb99d9c05afada79533072e4b",
-        "assetId": 672821877,
+        "assetId": "RA_kwDOVV18_84oGnJ1",
         "assetName": "inventory_scan.zip",
         "size": 563052,
         "sha256": "b5539488ecd00eb7532f68d3982449f0c2a7c5eae6a16bfee88a5d738120de9c",
@@ -431,7 +433,7 @@
         "version": "1.0.7",
         "versionCode": 8,
         "commit": "adc60087a16bac2309f9331bcc7910662e9f15fb",
-        "assetId": 672912847,
+        "assetId": "RA_kwDOVV18_84oG9XP",
         "assetName": "inventory_scan.zip",
         "size": 563003,
         "sha256": "c3021b91d10bb47ab93365393e7ac69a5e865fead1bab9cfce7a6966ed7957ba",
@@ -467,7 +469,7 @@
         "version": "1.0.8",
         "versionCode": 9,
         "commit": "c4297e5bd08ab1f73c3df35db5745016a5ae37eb",
-        "assetId": 673017726,
+        "assetId": "RA_kwDOVV18_84oHW9-",
         "assetName": "inventory_scan.zip",
         "size": 563165,
         "sha256": "6131bf0e87dbcd03f84f9c366a261c53959707919a58645af207ccdc864518d0",
@@ -503,7 +505,7 @@
         "version": "1.0.9",
         "versionCode": 10,
         "commit": "6a44ca4b01457cdc0fbc44c60d7654a4687ec6c9",
-        "assetId": 673070439,
+        "assetId": "RA_kwDOVV18_84oHj1n",
         "assetName": "inventory_scan.zip",
         "size": 563237,
         "sha256": "5a86210b30435b7bf25b52e2f398d4a2d659b2341ef8111865a4d15a810a10db",
@@ -539,7 +541,7 @@
         "version": "1.1.0",
         "versionCode": 13,
         "commit": "34845c5bddcccd998e146830025737619c9c4ae6",
-        "assetId": 692357197,
+        "assetId": "RA_kwDOVV18_84pRIhN",
         "assetName": "inventory_scan.zip",
         "size": 565589,
         "sha256": "f9439d91fb3905b4f64125183be2ca9276bb13e4603e864b985109740108863a",
@@ -575,7 +577,7 @@
         "version": "1.1.1",
         "versionCode": 14,
         "commit": "c36ea716ab1e455e4c9b4be1deef7bc5c824a665",
-        "assetId": 695707255,
+        "assetId": "RA_kwDOVV18_84pd6Z3",
         "assetName": "inventory_scan.zip",
         "size": 565940,
         "sha256": "e5553ab63747605e813faf9011b0a63bb8fd2a4825f50cd94828599bd59f2d18",
@@ -611,7 +613,7 @@
         "version": "1.1.2",
         "versionCode": 15,
         "commit": "3dfbbf4103ccdf6b582799bae45c680261fedc97",
-        "assetId": 698545849,
+        "assetId": "RA_kwDOVV18_84pova5",
         "assetName": "inventory_scan.zip",
         "size": 566438,
         "sha256": "78835fc4f2d9a1ccb10de6bab1f15677fe7194ebc39f9c200807bafc954c1800",
@@ -647,7 +649,7 @@
         "version": "1.2.1",
         "versionCode": 17,
         "commit": "deb141984f55f795bb1a2651a09c5e6418ebaf49",
-        "assetId": 701795207,
+        "assetId": "RA_kwDOVV18_84p1IuH",
         "assetName": "inventory_scan.zip",
         "size": 750695,
         "sha256": "53a12308c71a05bbbd9c484fb21e344ff06768e3c9ecb322094158817938f807",
@@ -684,7 +686,7 @@
         "version": "1.3.0",
         "versionCode": 18,
         "commit": "250d34a0a4db726c61b9a591f4a37b4867bfc9ad",
-        "assetId": 702137529,
+        "assetId": "RA_kwDOVV18_84p2cS5",
         "assetName": "inventory_scan.zip",
         "size": 754623,
         "sha256": "d17c847315f3820f6ddefa7114894fb3b1c1bee10e3402533fc03c27a768cda2",
@@ -721,7 +723,7 @@
         "version": "1.3.1",
         "versionCode": 19,
         "commit": "3baa13017ab11a73281fefd7cdb88cb7ec3eb5d2",
-        "assetId": 704426479,
+        "assetId": "RA_kwDOVV18_84p_LHv",
         "assetName": "inventory_scan.zip",
         "size": 768587,
         "sha256": "0bc84a192c3d87ab19bbf6c934359bc3cdb0679dc5cd4b6304ae77a2bcbaa5d6",
@@ -758,7 +760,7 @@
         "version": "1.3.2",
         "versionCode": 20,
         "commit": "510143b825fd3cd4c2d28a0a5b6f9d05c0f288e0",
-        "assetId": 705599522,
+        "assetId": "RA_kwDOVV18_84qDpgi",
         "assetName": "inventory_scan.zip",
         "size": 768639,
         "sha256": "ca6465889709c18e0766a60ceb29522b52d31f88716678b7a87369377968c3bd",
@@ -795,7 +797,7 @@
         "version": "1.3.5",
         "versionCode": 23,
         "commit": "520a9a8e82b82f5123fdbd0bd4dff4408c0d7658",
-        "assetId": 713363862,
+        "assetId": "RA_kwDOVV18_84qhRGW",
         "assetName": "inventory_scan.zip",
         "size": 770017,
         "sha256": "7de0a62682da29fe2f424119be25b068e4a4efe0f1f903e678e2527e8a911f62",
@@ -832,7 +834,7 @@
         "version": "1.3.7",
         "versionCode": 25,
         "commit": "13cc7ea910927a93415c814f7f3265a01e000d1a",
-        "assetId": 713968154,
+        "assetId": "RA_kwDOVV18_84qjkoa",
         "assetName": "inventory_scan.zip",
         "size": 774895,
         "sha256": "2bea1e542285db6bfd10030002316cbae0295462e8a3284900a28d2e76a79b74",
@@ -869,7 +871,7 @@
         "version": "1.3.8",
         "versionCode": 26,
         "commit": "4d5f23f7a3c855e99239d68cb247eb597b554130",
-        "assetId": 714177611,
+        "assetId": "RA_kwDOVV18_84qkXxL",
         "assetName": "inventory_scan.zip",
         "size": 775563,
         "sha256": "315c76808acd6e4fa33e23a08f75420d5e895785ff637460daba2e84481e03b0",
@@ -906,7 +908,7 @@
         "version": "1.4.3",
         "versionCode": 30,
         "commit": "d58fba2640d9422f7f1d7ab126b767aa9b4fa16d",
-        "assetId": 714276254,
+        "assetId": "RA_kwDOVV18_84qkv2e",
         "assetName": "inventory_scan.zip",
         "size": 774686,
         "sha256": "5e657683a28562349d582cb333527b5b4c28be1c7c50832cd0a6221359e8f644",
@@ -943,7 +945,7 @@
         "version": "1.4.4",
         "versionCode": 31,
         "commit": "cf280efeb94bb4683b6b20ea784516fe7f7d1154",
-        "assetId": 715641930,
+        "assetId": "RA_kwDOVV18_84qp9RK",
         "assetName": "inventory_scan.zip",
         "size": 774732,
         "sha256": "df326cf27cc23a30258669f078f8d9c8c7f172db97393c5bc8d552f5039242cc",
@@ -979,7 +981,7 @@
         "version": "1.4.5",
         "versionCode": 32,
         "commit": "d477ce7446b14c2f8bd55fcbac8e7348982d0e77",
-        "assetId": 715865483,
+        "assetId": "RA_kwDOVV18_84qqz2L",
         "assetName": "inventory_scan.zip",
         "size": 775468,
         "sha256": "a5a5a38824e2ed21361bbc5d5229c2febc6d853a627333179e21ec08c7846a8e",
@@ -1015,7 +1017,7 @@
         "version": "1.4.6",
         "versionCode": 33,
         "commit": "3704721d303ec6e6994069d7e778e9c529619f2a",
-        "assetId": 716278044,
+        "assetId": "RA_kwDOVV18_84qsYkc",
         "assetName": "inventory_scan.zip",
         "size": 780329,
         "sha256": "cbf508a9bc74904b4d2d5e9e2638cd858a1827c018c7ad5a0b4eac8758e82a52",
@@ -1051,7 +1053,7 @@
         "version": "1.4.7",
         "versionCode": 34,
         "commit": "1bb7d01004a5303d4612f15c6ede80d4cfaca42f",
-        "assetId": 717252994,
+        "assetId": "RA_kwDOVV18_84qwGmC",
         "assetName": "inventory_scan.zip",
         "size": 780554,
         "sha256": "ebb1ebb349cba2106d674ffad448db9db0452a96ff8daf947fe5d0660b970888",
@@ -1112,7 +1114,8 @@
       "a5a5a38824e2ed21361bbc5d5229c2febc6d853a627333179e21ec08c7846a8e",
       "cbf508a9bc74904b4d2d5e9e2638cd858a1827c018c7ad5a0b4eac8758e82a52",
       "ebb1ebb349cba2106d674ffad448db9db0452a96ff8daf947fe5d0660b970888"
-    ]
+    ],
+    "readmeCommit": "1bb7d01004a5303d4612f15c6ede80d4cfaca42f"
   },
   "bagel": {
     "repoId": 1440859224,
@@ -1123,7 +1126,7 @@
         "version": "0.1.0",
         "versionCode": 1,
         "commit": "3145b62078f218829dcab16ff7fb26b6a54bff26",
-        "assetId": 695517364,
+        "assetId": "RA_kwDOVeHEWM4pdMC0",
         "assetName": "bagel.zip",
         "size": 911956,
         "sha256": "6fb16ead7782727304975cba3801ad12e79370ec65559e787fac7fbea12e666a",
@@ -1161,7 +1164,7 @@
         "version": "0.2.0",
         "versionCode": 2,
         "commit": "a4ad1d7f5adc3b3aa380754c1bba868d8d721c5a",
-        "assetId": 697770233,
+        "assetId": "RA_kwDOVeHEWM4plyD5",
         "assetName": "bagel.zip",
         "size": 914509,
         "sha256": "b7c8f6a6281580cd2331281ca0fe231b323ca3a416cdd8d2692533b6701c648b",
@@ -1199,7 +1202,7 @@
         "version": "0.2.1",
         "versionCode": 3,
         "commit": "009ad620464b21dbcc0e22fe9a77547ba417deff",
-        "assetId": 698344651,
+        "assetId": "RA_kwDOVeHEWM4pn-TL",
         "assetName": "bagel.zip",
         "size": 914037,
         "sha256": "13127d0d94fd95ff19b45ecb482324f4af8f522e623523b4ef7eeab1e5111afe",
@@ -1237,7 +1240,7 @@
         "version": "0.3.0",
         "versionCode": 4,
         "commit": "e65622d7981e2c7c4f4f217a4c356c50bb54e6c2",
-        "assetId": 702231344,
+        "assetId": "RA_kwDOVeHEWM4p2zMw",
         "assetName": "bagel.zip",
         "size": 912226,
         "sha256": "f78e0fa710bed73fc37d542f4a71db96d8b60e8cd14dc89efc296f4ac6313fd9",
@@ -1275,7 +1278,7 @@
         "version": "0.3.1",
         "versionCode": 5,
         "commit": "1d4b0534986f9355dd176c86c2d138d621047777",
-        "assetId": 702950678,
+        "assetId": "RA_kwDOVeHEWM4p5i0W",
         "assetName": "bagel.zip",
         "size": 911614,
         "sha256": "7e1f0392bd8f62264258ab0666a7a4e56fff16f9d0767e615ffb13927f38decc",
@@ -1313,7 +1316,7 @@
         "version": "0.3.2",
         "versionCode": 6,
         "commit": "d1db7f72166518f0f233bb51206b2f5e4594e02d",
-        "assetId": 705555787,
+        "assetId": "RA_kwDOVeHEWM4qDe1L",
         "assetName": "bagel.zip",
         "size": 911518,
         "sha256": "ec7c09059ecf6b5b036040b72f9f592035565b2379e6376ab0e4805c35b76ed6",
@@ -1351,7 +1354,7 @@
         "version": "0.3.3",
         "versionCode": 7,
         "commit": "11fcaf32fe0eda80c682168b55085718efad8743",
-        "assetId": 710163120,
+        "assetId": "RA_kwDOVeHEWM4qVDqw",
         "assetName": "bagel.zip",
         "size": 884764,
         "sha256": "20827b979b38d41de94d9c27fe42ea5e7d08ddb69f4bcc44af5ccd555a756758",
@@ -1389,7 +1392,7 @@
         "version": "0.3.4",
         "versionCode": 8,
         "commit": "8a13545d0af27cc7a23c4cecef464a0e84fb4e5f",
-        "assetId": 720717433,
+        "assetId": "RA_kwDOVeHEWM4q9UZ5",
         "assetName": "bagel.zip",
         "size": 887240,
         "sha256": "8ef11a40b85192753d297e21acfd1000d32354754ae2b6f1042a9ddb6b5e20de",
@@ -1426,7 +1429,7 @@
         "version": "0.4.0",
         "versionCode": 9,
         "commit": "3a25b648879e4c6a4e7efda6ca5a3d754d01cf98",
-        "assetId": 746473318,
+        "assetId": "RA_kwDOVeHEWM4sfkdm",
         "assetName": "bagel.zip",
         "size": 986960,
         "sha256": "e96aa32e9b214b3d9b51a1b95e2cc1aa986d9dbd02c2c0da81601c4167859962",
@@ -1463,7 +1466,7 @@
         "version": "0.5.0",
         "versionCode": 10,
         "commit": "3091e7f4de036ddceacd67b260ae6a5dcd1e5a14",
-        "assetId": 754899813,
+        "assetId": "RA_kwDOVeHEWM4s_ttl",
         "assetName": "bagel.zip",
         "size": 1002214,
         "sha256": "141be0575eb9006d60c9a105a600311aeaa452930a2ad75cfdf18284801769f5",
@@ -1500,7 +1503,7 @@
         "version": "0.6.0",
         "versionCode": 11,
         "commit": "db0dd78022a7fe6b1a56494a8f9ff34255c0d43b",
-        "assetId": 774786121,
+        "assetId": "RA_kwDOVeHEWM4uLkxJ",
         "assetName": "bagel.zip",
         "size": 1073734,
         "sha256": "5f67cd064fe14f64d21936d8376896ab574490d9341e5b5cf0ba8202b2508504",
@@ -1537,7 +1540,7 @@
         "version": "0.6.1",
         "versionCode": 12,
         "commit": "a703541ed1fc93c99018581e43c23cdb7bcced96",
-        "assetId": 779884653,
+        "assetId": "RA_kwDOVeHEWM4ufBht",
         "assetName": "bagel.zip",
         "size": 1077278,
         "sha256": "ccbe4c75aed7b2eb57390266f34c7bcd670466baa4ca71d71343e0fe75f92f34",
@@ -1574,7 +1577,7 @@
         "version": "0.6.2",
         "versionCode": 13,
         "commit": "e49672b52fdf122cddf6e996feda20f8761b43bb",
-        "assetId": 782969889,
+        "assetId": "RA_kwDOVeHEWM4uqywh",
         "assetName": "bagel.zip",
         "size": 1081123,
         "sha256": "47f670f1c457a9c77c9f3de266c1da771289f969a58a20c80de50ede0338cbea",
@@ -1611,7 +1614,7 @@
         "version": "0.6.3",
         "versionCode": 14,
         "commit": "e2469b99110a683ad24b1363df0c2e1216356ac9",
-        "assetId": 787402312,
+        "assetId": "RA_kwDOVeHEWM4u7s5I",
         "assetName": "bagel.zip",
         "size": 1081458,
         "sha256": "9e5d956da07e49e328a61827faf993a43c619437efa9ff68d06f68fd601e127f",
@@ -1648,7 +1651,7 @@
         "version": "0.6.4",
         "versionCode": 15,
         "commit": "696a2028c8bd9e7ab4d0d10ddfaaa4c1d563137d",
-        "assetId": 792259390,
+        "assetId": "RA_kwDOVeHEWM4vOOs-",
         "assetName": "bagel.zip",
         "size": 1089421,
         "sha256": "737a0627e33276b3bd005d81ecdd9638cdcc003a7ad2d1a75d29b7fba4ebaf9f",
@@ -1683,7 +1686,7 @@
         "version": "0.6.5",
         "versionCode": 16,
         "commit": "9f5a1b7713720277147b811dfd1825930930d930",
-        "assetId": 800285796,
+        "assetId": "RA_kwDOVeHEWM4vs2Rk",
         "assetName": "bagel.zip",
         "size": 1092626,
         "sha256": "7fb90efc4c493749a482718b0920c914296624f350d46740bd992af97103d3b7",
@@ -1718,7 +1721,7 @@
         "version": "0.6.6",
         "versionCode": 17,
         "commit": "b7864122dbd8f88ff8a4a97e7076d518f7270542",
-        "assetId": 811011258,
+        "assetId": "RA_kwDOVeHEWM4wVwy6",
         "assetName": "bagel.zip",
         "size": 1092853,
         "sha256": "608a929bbd80ace43be8abe602f43b36e39feab49c2dddc903557dbd8ebb1589",
@@ -1762,7 +1765,8 @@
       "1:ec7c09059ecf6b5b036040b72f9f592035565b2379e6376ab0e4805c35b76ed6",
       "1:20827b979b38d41de94d9c27fe42ea5e7d08ddb69f4bcc44af5ccd555a756758",
       "1:8ef11a40b85192753d297e21acfd1000d32354754ae2b6f1042a9ddb6b5e20de"
-    ]
+    ],
+    "readmeCommit": "b7864122dbd8f88ff8a4a97e7076d518f7270542"
   },
   "battery_exchange": {
     "repoId": 1440879046,
@@ -1773,7 +1777,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "f5057606fe95b9783a738ad43714dc77953ffabc",
-        "assetId": 695490606,
+        "assetId": "RA_kwDOVeIRxs4pdFgu",
         "assetName": "battery_exchange.zip",
         "size": 7045,
         "sha256": "e8068c8814bf73a47651ee0db48b5f37794666c0a96a3a0e76e8a4ceb56884f9",
@@ -1809,7 +1813,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "d21b9c4b5498f5a881501e402097dbb4686b8021",
-        "assetId": 695708224,
+        "assetId": "RA_kwDOVeIRxs4pd6pA",
         "assetName": "battery_exchange.zip",
         "size": 7100,
         "sha256": "40935bd0577fdac67a096b07ab57624d1729863a03340dfdca7cae87beecf5d5",
@@ -1845,7 +1849,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "27dfa1ed255a3071ae7b7e192769c5cf2a633dec",
-        "assetId": 698506694,
+        "assetId": "RA_kwDOVeIRxs4pol3G",
         "assetName": "battery_exchange.zip",
         "size": 8007,
         "sha256": "16d1313274d32bec4e00646c8a58bfcbf14d662d38eb72fbeb8490aad960257f",
@@ -1881,7 +1885,7 @@
         "version": "1.0.3",
         "versionCode": 4,
         "commit": "5c649503f28aa1e8fbb514ef095d9d93ec73e7ad",
-        "assetId": 701795312,
+        "assetId": "RA_kwDOVeIRxs4p1Ivw",
         "assetName": "battery_exchange.zip",
         "size": 163488,
         "sha256": "fa72e3efdd736d5401eb0c3631d2ffc66ea89608566112018f341724f8621bd9",
@@ -1918,7 +1922,7 @@
         "version": "1.0.4",
         "versionCode": 5,
         "commit": "8bc590d4d27ecb4d28af23a705483ed9c249f8a2",
-        "assetId": 713364464,
+        "assetId": "RA_kwDOVeIRxs4qhRPw",
         "assetName": "battery_exchange.zip",
         "size": 163474,
         "sha256": "3f84a344cc531dea8d84a1a2389015bb08435c2fe484e9216b99be019f6799d9",
@@ -1961,7 +1965,8 @@
       "1:16d1313274d32bec4e00646c8a58bfcbf14d662d38eb72fbeb8490aad960257f",
       "1:fa72e3efdd736d5401eb0c3631d2ffc66ea89608566112018f341724f8621bd9",
       "1:3f84a344cc531dea8d84a1a2389015bb08435c2fe484e9216b99be019f6799d9"
-    ]
+    ],
+    "readmeCommit": "8bc590d4d27ecb4d28af23a705483ed9c249f8a2"
   },
   "graphics_restore": {
     "repoId": 1442127559,
@@ -1972,7 +1977,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "dbe3d9afae9c0f197f8dd52f6cafe6272492316c",
-        "assetId": 699241568,
+        "assetId": "RA_kwDOVfUex84prZRg",
         "assetName": "graphics_restore.zip",
         "size": 46352,
         "sha256": "faec7dfd67eefe86b52e5c9e5fa5e516f161173bfd9b9b56e6aa65d86e64641d",
@@ -2010,7 +2015,7 @@
         "version": "1.1.0",
         "versionCode": 2,
         "commit": "cd951d7a66581dc1e447222bd5552aa11b079d5a",
-        "assetId": 699882557,
+        "assetId": "RA_kwDOVfUex84pt1w9",
         "assetName": "graphics_restore.zip",
         "size": 47404,
         "sha256": "8b3b626afd633274d7e454a04df273c33d7b04732873f630232e99f15988aecd",
@@ -2048,7 +2053,7 @@
         "version": "1.2.0",
         "versionCode": 3,
         "commit": "278f40570c70a06585dfb97b244cc4f382c72c56",
-        "assetId": 704866238,
+        "assetId": "RA_kwDOVfUex84qA2e-",
         "assetName": "graphics_restore.zip",
         "size": 48320,
         "sha256": "e63ce86988d0445b6b5b38afe87ecf19b57748a5127f5943a0fa297c3d7f8c8b",
@@ -2086,7 +2091,7 @@
         "version": "1.3.0",
         "versionCode": 4,
         "commit": "61d9f6da4d9be757513bb41afdd316f190b48654",
-        "assetId": 704970794,
+        "assetId": "RA_kwDOVfUex84qBQAq",
         "assetName": "graphics_restore.zip",
         "size": 50078,
         "sha256": "45aa40920795793848e77202caa6bb27933f6d6de613f1d70fd34231305c0408",
@@ -2124,7 +2129,7 @@
         "version": "1.4.0",
         "versionCode": 5,
         "commit": "d40e6bf198a8ddbf1fb5778d6c682f4ed478a0bf",
-        "assetId": 747761825,
+        "assetId": "RA_kwDOVfUex84skfCh",
         "assetName": "graphics_restore.zip",
         "size": 47984,
         "sha256": "57e5a2dd08bd0dcea963438fea887bce9521707c4a55e0a226f4d7cbc1cbba1b",
@@ -2159,7 +2164,8 @@
       }
     },
     "rejected": {},
-    "cnbDownloads": 101
+    "cnbDownloads": 101,
+    "readmeCommit": "d40e6bf198a8ddbf1fb5778d6c682f4ed478a0bf"
   },
   "graphics_low": {
     "repoId": 1442127504,
@@ -2170,7 +2176,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "434c4f06f3849445acab8c8d82a849f2cca204f4",
-        "assetId": 699241331,
+        "assetId": "RA_kwDOVfUekM4prZNz",
         "assetName": "graphics_low.zip",
         "size": 43773,
         "sha256": "5b1a986734810ae4ed09cade1caba908e71ca46204b47cb8ad03dfafc7d602ab",
@@ -2208,7 +2214,7 @@
         "version": "1.1.0",
         "versionCode": 2,
         "commit": "6a7502ff8e6af5681d9634623420a68dd2ae1c9a",
-        "assetId": 699883056,
+        "assetId": "RA_kwDOVfUekM4pt14w",
         "assetName": "graphics_low.zip",
         "size": 45068,
         "sha256": "c028f715edcb2410609e0cef6b1edbc022f5c2253931e94b1d15aa6fd10e7c08",
@@ -2246,7 +2252,7 @@
         "version": "1.2.0",
         "versionCode": 3,
         "commit": "3ae9d9c45f90fce4a2c31a22158a2e33132fcc17",
-        "assetId": 704970342,
+        "assetId": "RA_kwDOVfUekM4qBP5m",
         "assetName": "graphics_low.zip",
         "size": 47018,
         "sha256": "cf206da620d39cd3de5edefe56df90dd267524ab871539530a59a4320e6c191d",
@@ -2284,7 +2290,7 @@
         "version": "1.3.0",
         "versionCode": 4,
         "commit": "016f94405a3edcbd21ed61caeeb0afca6c9a1e7a",
-        "assetId": 747761188,
+        "assetId": "RA_kwDOVfUekM4ske4k",
         "assetName": "graphics_low.zip",
         "size": 44840,
         "sha256": "c34b42a6ef4a05b0b6ee08def2b8ad981f904ebcb65c263c8aff11f8e6372a08",
@@ -2319,7 +2325,8 @@
       }
     },
     "rejected": {},
-    "cnbDownloads": 118
+    "cnbDownloads": 118,
+    "readmeCommit": "016f94405a3edcbd21ed61caeeb0afca6c9a1e7a"
   },
   "disc_cleanup": {
     "repoId": 1440878973,
@@ -2330,7 +2337,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "9d2df1f63b1515935d1f2d176ea47403e0b8e749",
-        "assetId": 695490214,
+        "assetId": "RA_kwDOVeIRfc4pdFam",
         "assetName": "disc_cleanup.zip",
         "size": 16293,
         "sha256": "9993b8e456500b6a340a6f7a1c00bcf328bed785afdd7ce5cda0b2f86eb93797",
@@ -2366,7 +2373,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "43097f943385d237f8ddb7bbe0eb53c03c6f0ad2",
-        "assetId": 695708044,
+        "assetId": "RA_kwDOVeIRfc4pd6mM",
         "assetName": "disc_cleanup.zip",
         "size": 16350,
         "sha256": "85cdbf206c5357dab2a26bf5d15a50eafe5e69ff674b6bf5495c22985b8e8885",
@@ -2402,7 +2409,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "9770f42925285ceb96c26f48792d9a606fe73d0a",
-        "assetId": 698509938,
+        "assetId": "RA_kwDOVeIRfc4pompy",
         "assetName": "disc_cleanup.zip",
         "size": 17275,
         "sha256": "d3cc8885ff40d43911161a6257f0547846c66af246a76bd0ea072174c2f3bd17",
@@ -2438,7 +2445,7 @@
         "version": "1.0.4",
         "versionCode": 5,
         "commit": "3fd2258b0a084305af1d9d12cabafe13a6f862bf",
-        "assetId": 713364223,
+        "assetId": "RA_kwDOVeIRfc4qhRL_",
         "assetName": "disc_cleanup.zip",
         "size": 182676,
         "sha256": "f2638b4fa87b5caec498330529149b093dbdcc897ecb1bc9bd8264e9057ed7a9",
@@ -2475,7 +2482,7 @@
         "version": "1.0.5",
         "versionCode": 6,
         "commit": "20c3317c568192277082abd08e296538b13cb731",
-        "assetId": 715642364,
+        "assetId": "RA_kwDOVeIRfc4qp9X8",
         "assetName": "disc_cleanup.zip",
         "size": 183052,
         "sha256": "8dea5661af8850b966d888284c7d8d6ba34f0769697e2abd90afae6221db0353",
@@ -2511,7 +2518,7 @@
         "version": "1.0.6",
         "versionCode": 7,
         "commit": "935b5294610c472e297943da33d462453b466e86",
-        "assetId": 716278152,
+        "assetId": "RA_kwDOVeIRfc4qsYmI",
         "assetName": "disc_cleanup.zip",
         "size": 185910,
         "sha256": "b91892bd0c2fd59f907959bf69927830fbd143d3071fb6f0125a1235c1dc72b6",
@@ -2553,18 +2560,19 @@
       "1:d3cc8885ff40d43911161a6257f0547846c66af246a76bd0ea072174c2f3bd17",
       "1:f2638b4fa87b5caec498330529149b093dbdcc897ecb1bc9bd8264e9057ed7a9",
       "1:8dea5661af8850b966d888284c7d8d6ba34f0769697e2abd90afae6221db0353"
-    ]
+    ],
+    "readmeCommit": "935b5294610c472e297943da33d462453b466e86"
   },
   "bangboo_companion": {
     "repoId": 1444204673,
     "repo": "idk500/zzzod-plugin-bangboo-companion",
-    "maxVersionCode": 5,
+    "maxVersionCode": 7,
     "releases": {
       "v0.1.0": {
         "version": "0.1.0",
         "versionCode": 1,
         "commit": "7dbed501c480e4053a1784f414c3a6a593312069",
-        "assetId": 713475166,
+        "assetId": "RA_kwDOVhTQgc4qhsRe",
         "assetName": "bangboo_companion.zip",
         "size": 300865,
         "sha256": "2b92bf2ed8220a4cce2103827d7832c987bd2c8dee5f1e0fc2eb29ba05c4ca26",
@@ -2601,7 +2609,7 @@
         "version": "0.1.1",
         "versionCode": 2,
         "commit": "4f8e742da3baae48d5bdec737456362201724119",
-        "assetId": 713474956,
+        "assetId": "RA_kwDOVhTQgc4qhsOM",
         "assetName": "bangboo_companion.zip",
         "size": 301243,
         "sha256": "fe70cab749fabfe254dcb1ec1ecc39c7b5a456b57f864db066bd5ee3ea87c816",
@@ -2638,7 +2646,7 @@
         "version": "0.2.0",
         "versionCode": 3,
         "commit": "aa0b1564dbcbbb684276d1533d838a1ba526e026",
-        "assetId": 792059831,
+        "assetId": "RA_kwDOVhTQgc4vNd-3",
         "assetName": "bangboo_companion.zip",
         "size": 84529,
         "sha256": "06246d0167f6d27974cf5e98172a073670663f40ea3481a17893cfb1212eb047",
@@ -2671,7 +2679,7 @@
         "version": "0.3.0",
         "versionCode": 4,
         "commit": "5068c22baf3dab1e2f920fb0f7da5a1760d7eba1",
-        "assetId": 792234381,
+        "assetId": "RA_kwDOVhTQgc4vOImN",
         "assetName": "bangboo_companion.zip",
         "size": 87170,
         "sha256": "86ff25d2c46ee81f2cb940fa68f3bd67072a91fcb6c25e261ad666cfbf26ca5d",
@@ -2704,7 +2712,7 @@
         "version": "0.4.0",
         "versionCode": 5,
         "commit": "894eea50bd00c15c0b44b012a4ec43d436c7ad28",
-        "assetId": 792316149,
+        "assetId": "RA_kwDOVhTQgc4vOcj1",
         "assetName": "bangboo_companion.zip",
         "size": 84341,
         "sha256": "5a380f5d6fc19aa855c67383fd68e761e2b2fa6164ca89d585c9ca6ba1df7d24",
@@ -2732,6 +2740,72 @@
             "python": ">=3.11"
           }
         }
+      },
+      "v0.5.0": {
+        "version": "0.5.0",
+        "versionCode": 6,
+        "commit": "53fd88d1acb5a781da09e9060952948543855316",
+        "assetId": "RA_kwDOVhTQgc4wfWl3",
+        "assetName": "bangboo_companion.zip",
+        "size": 93119,
+        "sha256": "a743bbfdceb5d609d6e8300195d8eccfdb1e16987ecc43d51b0746ca0b9becea",
+        "verifiedAt": "2026-12-01T04:59:09.619Z",
+        "hasAppSetting": false,
+        "cover": "bangboo_companion-6.png",
+        "manifest": {
+          "id": "bangboo_companion",
+          "name": "运行指示器",
+          "summary": "桌面小信号灯：默认是一个悬浮小机器人，用眼睛和光晕表示状态（绿=运行中、黄=注意、红=异常闪烁+蜂鸣、灰=待机）；也能切成三色灯柱。面板大小可调（滚轮或设置页 60%~200%）。覆盖一条龙与单个应用；红灯亮起后左键点一下表示「我知道了」。纯桌面显示，不操作游戏、不影响运行流程。",
+          "cover": "assets/ui/cover.png",
+          "version": "0.5.0",
+          "versionCode": 6,
+          "author": {
+            "name": "idk500",
+            "url": "https://github.com/idk500"
+          },
+          "homepage": "https://github.com/idk500/zzzod-plugin-bangboo-companion",
+          "risk": [
+            "filesystem"
+          ],
+          "compatibility": {
+            "minAppVersion": "0.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          }
+        }
+      },
+      "v0.6.0": {
+        "version": "0.6.0",
+        "versionCode": 7,
+        "commit": "e31d57f8ae082333c2a0c76ebe534d07e1540ebf",
+        "assetId": "RA_kwDOVhTQgc4wf1CG",
+        "assetName": "bangboo_companion.zip",
+        "size": 95633,
+        "sha256": "a736965fa0b9c5cf3ca6f295076fbe3d27398b82ffdc11841397766bd2610a9e",
+        "verifiedAt": "2026-12-01T04:59:09.619Z",
+        "hasAppSetting": false,
+        "cover": "bangboo_companion-7.png",
+        "manifest": {
+          "id": "bangboo_companion",
+          "name": "运行指示器",
+          "summary": "桌面小信号灯：默认是一个悬浮小机器人，用眼睛和光晕表示状态（绿=运行中、黄=注意、红=异常闪烁+蜂鸣、灰=待机）；也能切成三色灯柱。面板大小可调（滚轮或设置页 60%~200%）。覆盖一条龙与单个应用；红灯亮起后左键点一下表示「我知道了」。纯桌面显示，不操作游戏、不影响运行流程。",
+          "cover": "assets/ui/cover.png",
+          "version": "0.6.0",
+          "versionCode": 7,
+          "author": {
+            "name": "idk500",
+            "url": "https://github.com/idk500"
+          },
+          "homepage": "https://github.com/idk500/zzzod-plugin-bangboo-companion",
+          "risk": [
+            "filesystem"
+          ],
+          "compatibility": {
+            "minAppVersion": "0.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          }
+        }
       }
     },
     "rejected": {},
@@ -2740,7 +2814,8 @@
     "securityNotified": [
       "1:2b92bf2ed8220a4cce2103827d7832c987bd2c8dee5f1e0fc2eb29ba05c4ca26",
       "1:fe70cab749fabfe254dcb1ec1ecc39c7b5a456b57f864db066bd5ee3ea87c816"
-    ]
+    ],
+    "readmeCommit": "e31d57f8ae082333c2a0c76ebe534d07e1540ebf"
   },
   "mys_checkin": {
     "repoId": 1446451406,
@@ -2751,7 +2826,7 @@
         "version": "0.1.1",
         "versionCode": 2,
         "commit": "da7dbd481f4f0dff186f58fe7380ebd75fa20d81",
-        "assetId": 713418705,
+        "assetId": "RA_kwDOVjcYzs4qhefR",
         "assetName": "mys_checkin.zip",
         "size": 140216,
         "sha256": "668a926d18746eb2ad6860489fd0473c95fc4c8cc3c76bd48eaae7de3ff9af6c",
@@ -2905,7 +2980,7 @@
         "version": "0.1.5",
         "versionCode": 6,
         "commit": "1b263c989d78ab4d0bd4bdee1cd22d2da6b8b436",
-        "assetId": 714177935,
+        "assetId": "RA_kwDOVjcYzs4qkX2P",
         "assetName": "mys_checkin.zip",
         "size": 153981,
         "sha256": "8fab7d49e73d872334e1e186df97f61e825fd641ef56055695846c2a23cf3742",
@@ -2942,7 +3017,7 @@
         "version": "0.2.0",
         "versionCode": 7,
         "commit": "fcdf5360f8cec589e8d0f348d2c2840759791066",
-        "assetId": 722806735,
+        "assetId": "RA_kwDOVjcYzs4rFSfP",
         "assetName": "mys_checkin.zip",
         "size": 228853,
         "sha256": "08684b65babf20efb8edfabf2578160aea4814f426314fb6c4b896fffc5b7a9c",
@@ -2975,7 +3050,12 @@
         }
       }
     },
-    "rejected": {},
+    "rejected": {
+      "v0.4.0": {
+        "code": "id_mismatch",
+        "message": "FACTORY_MISSING mys_checkin/factory.py; CONST_MISSING mys_checkin/const.py; INVALID_APP_ID '' (const APP_ID must be a string literal); ID_MISMATCH APP_ID '' != expected 'mys_checkin'"
+      }
+    },
     "cnbDownloads": 17,
     "revokedIssue": 32,
     "revokedNotified": [
@@ -2990,7 +3070,13 @@
       "668a926d18746eb2ad6860489fd0473c95fc4c8cc3c76bd48eaae7de3ff9af6c",
       "8fab7d49e73d872334e1e186df97f61e825fd641ef56055695846c2a23cf3742",
       "08684b65babf20efb8edfabf2578160aea4814f426314fb6c4b896fffc5b7a9c"
-    ]
+    ],
+    "rejectedIssue": 89,
+    "rejectedPublishedAt": "2026-12-01T02:58:20Z",
+    "rejectedTags": [
+      "v0.4.0"
+    ],
+    "readmeCommit": "fcdf5360f8cec589e8d0f348d2c2840759791066"
   },
   "discord_channel_push": {
     "repoId": 1452247385,
@@ -3001,7 +3087,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "a5b7495a73164cf3bbee9e6aaed2f5d8a261e837",
-        "assetId": 730308065,
+        "assetId": "RA_kwDOVo-JWc4rh53h",
         "assetName": "discord_channel_push.zip",
         "size": 4423,
         "sha256": "8f912ae46e54936dd8bd26a62debe5494239d8d170469e04a4f0836e328c2cf2",
@@ -3033,7 +3119,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "830811d3e21bb4293f2aba9a6b19f8b254e2c9f4",
-        "assetId": 730326748,
+        "assetId": "RA_kwDOVo-JWc4rh-bc",
         "assetName": "discord_channel_push.zip",
         "size": 5026,
         "sha256": "a824ca028bcddcf38c40508248f9a93272f0e7cb55dd3bc740241590c5660aec",
@@ -3065,7 +3151,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "1a8411df6b396d34e2ef383d93b30cf7cf5f9d2f",
-        "assetId": 743166297,
+        "assetId": "RA_kwDOVo-JWc4sS9FZ",
         "assetName": "discord_channel_push.zip",
         "size": 5455,
         "sha256": "9c2139ef27a79d2fd324bddf8213f9a8875e03ebc18060df9a658a349961ac67",
@@ -3099,7 +3185,8 @@
     "securityNotified": [
       "8f912ae46e54936dd8bd26a62debe5494239d8d170469e04a4f0836e328c2cf2",
       "a824ca028bcddcf38c40508248f9a93272f0e7cb55dd3bc740241590c5660aec"
-    ]
+    ],
+    "readmeCommit": "1a8411df6b396d34e2ef383d93b30cf7cf5f9d2f"
   },
   "zzz_saved_account": {
     "repoId": 1453598609,
@@ -3110,7 +3197,7 @@
         "version": "1.2.0",
         "versionCode": 3,
         "commit": "e4ced6907d8cc29b7d53a6ed7368fc3ec69db7d6",
-        "assetId": 734392460,
+        "assetId": "RA_kwDOVqQnkc4rxfCM",
         "assetName": "zzz_saved_account.zip",
         "size": 20326,
         "sha256": "17634356ca38977f4fd867882d69ac0bfa7d343fc09ea51463373f38d3d4df3f",
@@ -3143,7 +3230,7 @@
         "version": "1.3.0",
         "versionCode": 4,
         "commit": "e8c57afd501bbeff3655fb6079726ab80197c9c1",
-        "assetId": 742261453,
+        "assetId": "RA_kwDOVqQnkc4sPgLN",
         "assetName": "zzz_saved_account.zip",
         "size": 23139,
         "sha256": "208a0e0e1c5792a33722a53c3fd8146ef2485a8904009fe0855a933d48fd783e",
@@ -3177,7 +3264,7 @@
         "version": "1.3.1",
         "versionCode": 5,
         "commit": "5a3bc92f0e059e3061570aa8b0362537bfc4ebca",
-        "assetId": 746886336,
+        "assetId": "RA_kwDOVqQnkc4shJTA",
         "assetName": "zzz_saved_account.zip",
         "size": 18912,
         "sha256": "d253cc08687075e2c6fe4b8a0e307e6ce6a5fd0e5dab5a3c089b888c0517dd49",
@@ -3208,7 +3295,8 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "5a3bc92f0e059e3061570aa8b0362537bfc4ebca"
   },
   "zzz_task_dashboard": {
     "repoId": 1456549350,
@@ -3219,7 +3307,7 @@
         "version": "1.4.0",
         "versionCode": 3,
         "commit": "f3af1af832dbe020b4c4e60d72afcf1129e79203",
-        "assetId": 743522590,
+        "assetId": "RA_kwDOVtEt5s4sUUEe",
         "assetName": "zzz_task_dashboard.zip",
         "size": 26127,
         "sha256": "fec323b932d902497e66d01f69bb0bea292c757e5453c84811404bd5e3337d3d",
@@ -3251,7 +3339,7 @@
         "version": "1.4.1",
         "versionCode": 4,
         "commit": "4d7032adf629793f856dd03cc9c86e7d8ec8ec04",
-        "assetId": 746886785,
+        "assetId": "RA_kwDOVtEt5s4shJaB",
         "assetName": "zzz_task_dashboard.zip",
         "size": 21942,
         "sha256": "db95a153e31b3bb926724677388dace8fb4bad88613dbf7ccea8425d7f7cf00e",
@@ -3280,7 +3368,8 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "4d7032adf629793f856dd03cc9c86e7d8ec8ec04"
   },
   "knock_knock": {
     "repoId": 1466147398,
@@ -3291,7 +3380,7 @@
         "version": "0.1.0",
         "versionCode": 1,
         "commit": "006b6c4d7ef00d7d799ad522746caaad559cc0cf",
-        "assetId": 774334763,
+        "assetId": "RA_kwDOV2OiRs4uJ2kr",
         "assetName": "knock_knock.zip",
         "size": 27343,
         "sha256": "a4ca46087371568d8d9fafec5cd1b357dadad0dea2108c5627e1f38a0746f783",
@@ -3325,7 +3414,7 @@
         "version": "0.1.1",
         "versionCode": 2,
         "commit": "a0e517f75c175299b0ed2228b76aaaf03a06f147",
-        "assetId": 774438431,
+        "assetId": "RA_kwDOV2OiRs4uKP4f",
         "assetName": "knock_knock.zip",
         "size": 27757,
         "sha256": "e33871223d5047ee1c53a0c040c25cde49ec27919e0476c82c9f5ca221020b36",
@@ -3359,7 +3448,7 @@
         "version": "0.1.2",
         "versionCode": 3,
         "commit": "ac8ce32ea85d5efab72957e98eb5bfaeef021fd2",
-        "assetId": 774447810,
+        "assetId": "RA_kwDOV2OiRs4uKSLC",
         "assetName": "knock_knock.zip",
         "size": 27772,
         "sha256": "22dcb33af39847e22a86fee69db29eea037bdc9bf02d615e26056514245c56af",
@@ -3393,7 +3482,7 @@
         "version": "0.1.3",
         "versionCode": 4,
         "commit": "0e45828c8f7bab66a675c0ae202509df3927dd78",
-        "assetId": 774825912,
+        "assetId": "RA_kwDOV2OiRs4uLue4",
         "assetName": "knock_knock.zip",
         "size": 27792,
         "sha256": "936ee3b1cd0866ed84a637baa651306b355a325b73060acd2b0b84cb8f2820ea",
@@ -3427,7 +3516,7 @@
         "version": "0.1.4",
         "versionCode": 5,
         "commit": "fc671f751fb035ab4a1e9f7c5dac5e89fee538a7",
-        "assetId": 774838868,
+        "assetId": "RA_kwDOV2OiRs4uLxpU",
         "assetName": "knock_knock.zip",
         "size": 27769,
         "sha256": "5ca4811b161414a8d684257b3f6263d6c94e323378e7e11ad7d48dc7fb5e64c4",
@@ -3461,7 +3550,7 @@
         "version": "0.1.5",
         "versionCode": 6,
         "commit": "979f5b22f98a6d2f074ba7eea8aded5256a65b08",
-        "assetId": 788046211,
+        "assetId": "RA_kwDOV2OiRs4u-KGD",
         "assetName": "knock_knock.zip",
         "size": 28609,
         "sha256": "0c001a6727ede4e12e16afbd338e5dc930f319c8099edbac9fa5082f1ec7ed97",
@@ -3492,7 +3581,8 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "979f5b22f98a6d2f074ba7eea8aded5256a65b08"
   },
   "deadly_assault_battle": {
     "repoId": 1465619200,
@@ -3511,7 +3601,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "aa3f882d87584e175ec140d20e026f09fcc65d39",
-        "assetId": 772405065,
+        "assetId": "RA_kwDOV1uSLs4uCfdJ",
         "assetName": "deadly_assault_prepare.zip",
         "size": 61663,
         "sha256": "eb2d32f181a69df953f977f0ffa7e867840dd5d97c5399e53f609a8831d4e43a",
@@ -3546,7 +3636,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "92dee3f09ed0c8f4a7f64d6f2a6ba913376b6778",
-        "assetId": 774681521,
+        "assetId": "RA_kwDOV1uSLs4uLLOx",
         "assetName": "deadly_assault_prepare.zip",
         "size": 61369,
         "sha256": "1286d89d759070b19e89fba46046313ee7939e619a1d1959c40476ea3b47dd16",
@@ -3581,7 +3671,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "2308a3b550fa31dcd5b3114c5f982dce218a7ab7",
-        "assetId": 791397710,
+        "assetId": "RA_kwDOV1uSLs4vK8VO",
         "assetName": "deadly_assault_prepare.zip",
         "size": 61364,
         "sha256": "49c005fdc300a0967b516e09b5705c523c9aa9445ede25b3f3adae7cdcae7a2f",
@@ -3613,18 +3703,19 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "2308a3b550fa31dcd5b3114c5f982dce218a7ab7"
   },
   "deadly_assault": {
     "repoId": 1464362860,
     "repo": "PoorKid1112/zzz-deadly-assault",
-    "maxVersionCode": 5,
+    "maxVersionCode": 6,
     "releases": {
       "v1.0.0": {
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "d515d5df34a74d9aeb70176e4d304355c9beeab6",
-        "assetId": 768325471,
+        "assetId": "RA_kwDOV0hnbM4ty7df",
         "assetName": "deadly_assault.zip",
         "size": 35708034,
         "sha256": "340c831158990b160b64c3f3bcfb09c48ded98965fb71d347d553f2fdce7dccd",
@@ -3658,7 +3749,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "137a9e442c8d4cf0a970f6ea980a516523064987",
-        "assetId": 770529364,
+        "assetId": "RA_kwDOV0hnbM4t7VhU",
         "assetName": "deadly_assault.zip",
         "size": 73736,
         "sha256": "753a760ff98f59ec033df5911f8439833aa25fda38c232862dc0f560fbc6a445",
@@ -3692,7 +3783,7 @@
         "version": "1.1.0",
         "versionCode": 3,
         "commit": "2862facbb9db9cdeec06877baf0550d2a92dfed8",
-        "assetId": 772404343,
+        "assetId": "RA_kwDOV0hnbM4uCfR3",
         "assetName": "deadly_assault.zip",
         "size": 73424,
         "sha256": "c97b79f8288a04deea3f79bb1f77a77e661d7f0de6a0dad726dac1f08ae5d7f1",
@@ -3727,7 +3818,7 @@
         "version": "1.2.0",
         "versionCode": 4,
         "commit": "5f23e2677f67188ed9a0fd0a330bd0e81767fae3",
-        "assetId": 774681223,
+        "assetId": "RA_kwDOV0hnbM4uLLKH",
         "assetName": "deadly_assault.zip",
         "size": 77057,
         "sha256": "8affb12a53ccc4489b649e3b87e555c97e37ed73bcc0981137f56ee3d8ae396e",
@@ -3762,7 +3853,7 @@
         "version": "1.2.1",
         "versionCode": 5,
         "commit": "8c86a97ef29905b1b275d46e9da002ae4a85ba42",
-        "assetId": 791372749,
+        "assetId": "RA_kwDOV0hnbM4vK2PN",
         "assetName": "deadly_assault.zip",
         "size": 77059,
         "sha256": "d9f894d4319c7f554914cac69cca6028a2e84b3f6366ab34969e373be9dbc5de",
@@ -3792,9 +3883,45 @@
             "python": ">=3.11"
           }
         }
+      },
+      "v1.2.2": {
+        "version": "1.2.2",
+        "versionCode": 6,
+        "commit": "2314fb3feef955303600171b49cb7723c2057e8f",
+        "assetId": "RA_kwDOV0hnbM4we75Q",
+        "assetName": "deadly_assault.zip",
+        "size": 77356,
+        "sha256": "c5a5cec616ea9b8902d624e2cde1b499cb44af96ae0b9b604158b4018d6f98ab",
+        "verifiedAt": "2026-12-01T04:59:09.619Z",
+        "hasAppSetting": true,
+        "cover": "deadly_assault-6.webp",
+        "manifest": {
+          "id": "deadly_assault",
+          "name": "危局强袭战",
+          "summary": "自动进入危局强袭战（试炼模式），检测到「全部应用」自动跳过生成等待，挑战三首领并领奖；支持双周交替周期判断与分天运行模式。",
+          "version": "1.2.2",
+          "versionCode": 6,
+          "author": {
+            "name": "PoorKid1112",
+            "url": "https://github.com/PoorKid1112"
+          },
+          "homepage": "https://github.com/PoorKid1112/zzz-deadly-assault",
+          "cover": "assets/cover.webp",
+          "risk": [
+            "automation",
+            "ocr",
+            "filesystem"
+          ],
+          "compatibility": {
+            "minAppVersion": "2.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          }
+        }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "2314fb3feef955303600171b49cb7723c2057e8f"
   },
   "monkey_jigsaw": {
     "repoId": 1466818968,
@@ -3805,7 +3932,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "474e649ba46b43bf2adb40771aebfb1564c076bf",
-        "assetId": 776423259,
+        "assetId": "RA_kwDOV23hmM4uR0db",
         "assetName": "monkey_jigsaw.zip",
         "size": 14088,
         "sha256": "6647fd2b2e3344ac3bcd4c6e0dea0f8e4de07538347e4be6ac3049ca6b76d5f4",
@@ -3837,7 +3964,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "85fec4f913f72525bb4d58a950b95993f68b626f",
-        "assetId": 788049815,
+        "assetId": "RA_kwDOV23hmM4u-K-X",
         "assetName": "monkey_jigsaw.zip",
         "size": 14090,
         "sha256": "f118654ccb3fd0b6e54dca9bd5cd1a71d9ee05698849738bfd85a88879df37ee",
@@ -3866,7 +3993,8 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "85fec4f913f72525bb4d58a950b95993f68b626f"
   },
   "hollow_login_guard": {
     "repoId": 1470613011,
@@ -3877,7 +4005,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "e72566edde69f533b155e5bdeae04871199392cd",
-        "assetId": 788348437,
+        "assetId": "RA_kwDOV6fGE84u_T4V",
         "assetName": "hollow_login_guard.zip",
         "size": 11387,
         "sha256": "4a26607097929cff8719b19895f3c8bef45f79db186c6222e5ebc3419a07ca03",
@@ -3909,7 +4037,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "44dd9b5b4e4793a591881d799da56421e1dad2ee",
-        "assetId": 788416216,
+        "assetId": "RA_kwDOV6fGE84u_kbY",
         "assetName": "hollow_login_guard.zip",
         "size": 85436,
         "sha256": "a83f5346f09e6e8a5f6b63a735136a3303835aef07cff98f636e1b9557c22a71",
@@ -3942,7 +4070,7 @@
         "version": "1.0.2",
         "versionCode": 3,
         "commit": "bb474cf19d00b28e48b9757e5ca4ad9dadd67856",
-        "assetId": 799139163,
+        "assetId": "RA_kwDOV6fGE84voeVb",
         "assetName": "hollow_login_guard.zip",
         "size": 85439,
         "sha256": "7b6e25c450a1a92d7e9d2fa8aa7726ddf4f149eeb9156dc5e55279e2d707c6ee",
@@ -3972,7 +4100,8 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "bb474cf19d00b28e48b9757e5ca4ad9dadd67856"
   },
   "achievement_scan": {
     "repoId": 1448384603,
@@ -3983,7 +4112,7 @@
         "version": "1.0.1",
         "versionCode": 2,
         "commit": "c70de02f350e70d269f25388ea40963963ac507e",
-        "assetId": 791314167,
+        "assetId": "RA_kwDOVlSYW84vKn73",
         "assetName": "achievement_scan.zip",
         "size": 151049,
         "sha256": "91b77c20b9e86ac8fb6175ff9bb80841e6286a8ca71a06220e22584e0a392f2e",
@@ -4019,7 +4148,8 @@
         "code": "id_mismatch",
         "message": "FACTORY_MISSING achievement_scan/factory.py; CONST_MISSING achievement_scan/const.py; INVALID_APP_ID '' (const APP_ID must be a string literal); ID_MISMATCH APP_ID '' != expected 'achievement_scan'"
       }
-    }
+    },
+    "readmeCommit": "c70de02f350e70d269f25388ea40963963ac507e"
   },
   "close_game_and_sleep": {
     "repoId": 1476162738,
@@ -4030,7 +4160,7 @@
         "version": "1.0.0",
         "versionCode": 1,
         "commit": "8d80c9ebe03bdbfa7fe3fc058adfcace32a96b2b",
-        "assetId": 806698943,
+        "assetId": "RA_kwDOV_x0ss4wFT-_",
         "assetName": "close_game_and_sleep.zip",
         "size": 5798,
         "sha256": "a9723c25385601188f7aaa1592fe5b90878600aa3b66371fe6cb60cf074e5f9a",
@@ -4062,7 +4192,7 @@
         "version": "1.1.0",
         "versionCode": 2,
         "commit": "d8d4bb23a65ff6c7ca52f881abe667518d61c9e6",
-        "assetId": 806732023,
+        "assetId": "RA_kwDOV_x0ss4wFcD3",
         "assetName": "close_game_and_sleep.zip",
         "size": 9897,
         "sha256": "15dc4f77baee4cca0bc58583d1c04d594269c762c03b45ee3ea61ae402c0dd40",
@@ -4091,6 +4221,7 @@
         }
       }
     },
-    "rejected": {}
+    "rejected": {},
+    "readmeCommit": "d8d4bb23a65ff6c7ca52f881abe667518d61c9e6"
   }
 }

@@ -1,0 +1,187 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">已保存账号免密切换</h1><a id="user-content-已保存账号免密切换" class="anchor" aria-label="Permalink: 已保存账号免密切换" href="#已保存账号免密切换"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<blockquote>
+<p dir="auto"><strong>这是一个会改一条龙登录流程的补丁，不是普通的小工具。</strong></p>
+<p dir="auto">插件<strong>一被加载就生效</strong>：不点这个应用、只是开着一条龙，它也会接管「进入游戏 / 切换账号」
+流程。装了它之后，需要登录时会先让游戏登出当前账号（退出并保留登录记录），再点选你配置的
+那个已保存账号进游戏。如果你只想让一条龙用当前账号直接进，请不要装它，或把目标账号留空。</p>
+</blockquote>
+<p dir="auto">一条龙原生的多账号切换流程是：退出当前账号 → 在登录界面输入下一个账号的账号密码。
+但绝区零会把登录过的账号保存在 miHoYo 账号选择弹窗里，点一下对应记录就能直接登录，
+完全不需要密码。本插件给一条龙的进入游戏流程打补丁，在需要登录时自动点选当前实例
+配置的目标账号。</p>
+<p dir="auto">适用场景：一台电脑上有多个绝区零账号、且都勾选过「保留登录记录」，跑一条龙时
+希望它自己在账号之间来回切。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">使用说明</h2><a id="user-content-使用说明" class="anchor" aria-label="Permalink: 使用说明" href="#使用说明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">不确定从哪下手？在一条龙的「插件管理」里点开「已保存账号免密切换」，详情弹窗里显示的
+这段说明就是本文件的精简版（插件商店保留的条目会带上这份 README）。</p>
+<p dir="auto">从本地目录安装、没有商店条目的插件看不到这段说明，直接打开插件目录里的 <code>README.md</code>
+或 <code>USAGE.md</code> 即可。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第 1 步：安装</h3><a id="user-content-第-1-步安装" class="anchor" aria-label="Permalink: 第 1 步：安装" href="#第-1-步安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">插件商店里订阅安装；或把 <code>zzz_saved_account/</code> 整个目录放进一条龙的 <code>plugins/</code> 下。
+装完<strong>完全退出并重启一条龙</strong>（不是最小化），日志出现 <code>已保存账号补丁已生效</code> 才算加载成功。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第 2 步：查到自己账号的掩码</h3><a id="user-content-第-2-步查到自己账号的掩码" class="anchor" aria-label="Permalink: 第 2 步：查到自己账号的掩码" href="#第-2-步查到自己账号的掩码"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">打开游戏到标题界面 → 点右下角的圆形箭头图标 → 选「退出并保留登录记录」→ 点「确定」→
+登录页上显示的那行号码（形如 <code>138******00</code>）就是掩码。</p>
+<blockquote>
+<p dir="auto">这一步只是为了让插件知道「这台电脑上哪个账号是你的目标账号」。插件靠掩码数字
+在账号列表里认人；同一台电脑上有多个账号时，靠它区分。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第 3 步：给每个实例填上目标账号</h3><a id="user-content-第-3-步给每个实例填上目标账号" class="anchor" aria-label="Permalink: 第 3 步：给每个实例填上目标账号" href="#第-3-步给每个实例填上目标账号"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">「应用运行」页面找到 <strong>已保存账号免密切换</strong> 这张卡片，点右侧齿轮按钮，弹窗里会按实例
+（实例 01、实例 02……）各列一行输入框，把掩码填进去即可，<strong>失焦自动保存</strong>，不用改任何文件，
+当前实例立即生效。</p>
+<ul dir="auto">
+<li>实例 01、02 各填各的；<strong>留空 = 该实例不启用插件</strong>，行为与原生完全一致。</li>
+<li>填的内容存进插件自己的数据目录 <code>plugin_data/zzz_saved_account/targets.json</code>，
+<strong>不会</strong>写进一条龙的账号配置（<code>config/&lt;实例&gt;/game_account.yml</code>，那里存的是明文账号密码）。</li>
+<li>从旧版本（&lt;= 1.2.0）升级时，插件会把以前写进 <code>game_account.yml</code> 的 <code>saved_account</code>
+自动搬到这里，并把旧字段删掉。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第 4 步：让一条龙自动切号（可选）</h3><a id="user-content-第-4-步让一条龙自动切号可选" class="anchor" aria-label="Permalink: 第 4 步：让一条龙自动切号（可选）" href="#第-4-步让一条龙自动切号可选"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">如果想让一条龙在多个账号之间自动来回切，在「一条龙运行」页面把 <strong>运行实例</strong>
+改成 <strong>全部实例</strong>。只运行当前实例时，一条龙不会执行切号流程。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第 5 步：日常使用</h3><a id="user-content-第-5-步日常使用" class="anchor" aria-label="Permalink: 第 5 步：日常使用" href="#第-5-步日常使用"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>跑一条龙</strong>：到了登录阶段会自动切到当前实例的目标账号；</li>
+<li><strong>只想换号</strong>：「应用运行」里跑 <strong>已保存账号免密切换</strong>，它会真的操作游戏：
+<ul dir="auto">
+<li>游戏没开：先拉起游戏，再到标题界面选号进游戏；</li>
+<li>游戏停在标题界面或任何账号相关弹窗：直接选号进游戏；</li>
+<li>游戏已经在大世界：从菜单登出（保留登录记录），回到账号列表后选号进游戏。</li>
+</ul>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">怎么确认它在工作</h2><a id="user-content-怎么确认它在工作" class="anchor" aria-label="Permalink: 怎么确认它在工作" href="#怎么确认它在工作"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>日志关键字</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>已保存账号补丁已生效</code></td>
+<td>插件加载成功</td>
+</tr>
+<tr>
+<td><code>标题界面点击「切换账号」图标 ...</code></td>
+<td>在标题界面找到了图标并点击（模板匹配，不依赖固定坐标）</td>
+</tr>
+<tr>
+<td><code>退出确认框点选「退出并保留登录记录」 ...</code></td>
+<td>在退出确认框里选中了保留记录</td>
+</tr>
+<tr>
+<td><code>退出确认框点击「确定」 ...</code></td>
+<td>点了确定</td>
+</tr>
+<tr>
+<td><code>登录页点击账号下拉箭头 ...</code></td>
+<td>在登录页点开了账号下拉</td>
+</tr>
+<tr>
+<td><code>检测到已保存账号弹窗，点选目标账号 (位置 ...)</code></td>
+<td>在列表里命中并点击了目标账号</td>
+</tr>
+<tr>
+<td><code>已选好账号，点击「进入游戏」 ...</code></td>
+<td>选完账号后点了进入游戏</td>
+</tr>
+<tr>
+<td><code>未找到目标账号（画面中识别到 N 条登录记录）</code></td>
+<td>没匹配到，会重试 3 次后报错</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<blockquote>
+<p dir="auto">日志里<strong>不会</strong>出现任何账号数字，只有识别到的记录条数，方便直接把日志贴出来排查。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">覆盖的画面</h2><a id="user-content-覆盖的画面" class="anchor" aria-label="Permalink: 覆盖的画面" href="#覆盖的画面"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>画面</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题界面</td>
+<td>模板匹配右下角的「切换账号」圆形图标（图标随镜头漂移，不用固定坐标）</td>
+</tr>
+<tr>
+<td>「退出登录」确认框</td>
+<td>按 OCR 识别「退出并保留登录记录」与「确定」，点它们的实际位置</td>
+</tr>
+<tr>
+<td>miHoYo 登录页（只显示一行账号）</td>
+<td>点这一行右侧的 ▼ 下拉箭头，展开全部已保存记录</td>
+</tr>
+<tr>
+<td>展开后的账号列表</td>
+<td>按掩码手机号点选目标账号</td>
+</tr>
+<tr>
+<td>选完账号的登录页</td>
+<td>点「进入游戏」开始加载</td>
+</tr>
+<tr>
+<td>输入手机号/密码页</td>
+<td>点左上角返回，回到账号列表（兜底分支）</td>
+</tr>
+<tr>
+<td>原生「更多登出确认」节点</td>
+<td>同样按上面的确认框处理，不再卡死在只认一个「确认」按钮</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">判断逻辑</h2><a id="user-content-判断逻辑" class="anchor" aria-label="Permalink: 判断逻辑" href="#判断逻辑"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>只在配置了目标账号时介入；其余画面完全交回原生逻辑。</li>
+<li>完整流程：标题界面点「切换账号」→ 确认框选「保留记录」+「确定」→ 登录页默认只显示
+当前账号那一行（右侧 ▼）→ 点 ▼ 展开全部记录 → 点目标账号 → 点「进入游戏」。</li>
+<li>展开后的列表最上面一行是「当前账号」摘要，会和下面真正的登录记录显示同一个号码，
+所以同一个号码出现两次时点击更靠下的那一行。</li>
+<li>OCR 可能把 <code>138******00</code> 拆成 <code>138</code> 和 <code>*00</code> 两个框，插件按行拼接后再比较数字，
+并纠正 <code>O→0</code>、<code>I→1</code>、<code>S→5</code> 等常见形近字。</li>
+<li>点完账号会等 8 秒再允许重复点击；连续 3 次都点不到/点不动目标时，一条龙会报错，
+避免静默失败。</li>
+<li>配了目标账号时 <code>has_login_info</code> 视为已配置，所以「全部实例」模式下第一个
+实例也会先切号，不会直接用游戏当前登着的账号。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">常见问题</h2><a id="user-content-常见问题" class="anchor" aria-label="Permalink: 常见问题" href="#常见问题"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>Q：跑了应用，游戏没任何反应？</strong>
+先在齿轮设置弹窗里确认该实例填了掩码，改完要重启一条龙。</p>
+<p dir="auto"><strong>Q：提示「未找到目标账号（画面中识别到 N 条登录记录）」？</strong>
+掩码写错了，或者这个账号当初登录时没勾「保留登录记录」。打开游戏看一下登录页显示的掩码，
+照着改成那个值即可。</p>
+<p dir="auto"><strong>Q：提示「补丁未生效」？</strong>
+一条龙没有加载到插件。确认插件目录在 <code>plugins/</code> 下、或在插件商店里已订阅并重启、日志里有
+<code>已保存账号补丁已生效</code>；一条龙升级后如果 <code>EnterGame</code> / <code>SwitchAccount</code> 的方法被改名，
+也会出现这个提示，需要等插件更新。</p>
+<p dir="auto"><strong>Q：两个账号来回切，结果一直停在同一个账号？</strong>
+「运行实例」还是「仅运行当前」。要跑完整的一轮切号，必须改成「全部实例」。</p>
+<p dir="auto"><strong>Q：怎么彻底清掉插件留下的数据？</strong>
+删掉插件目录后，再删 <code>plugin_data/zzz_saved_account/</code> 即可；它不会留在一条龙的账号配置里。
+旧版本（&lt;= 1.2.0）可能还在 <code>config/&lt;实例&gt;/game_account.yml</code> 里留过 <code>saved_account</code> 字段，
+升级到 1.3.0 后第一次读取会自动删除。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">注意</h2><a id="user-content-注意" class="anchor" aria-label="Permalink: 注意" href="#注意"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>如果游戏窗口不是 16:9、或游戏内 UI 缩放到与 1920x1080 差异很大，识别区域可能需要
+微调：<code>saved_account_patch.py</code> 顶部的 <code>DIALOG_RECT</code>、<code>LOGOUT_DIALOG_RECT</code>、
+<code>SWITCH_ICON_CROP</code>、<code>ACCOUNT_DROPDOWN_CROP</code>、<code>ENTER_GAME_RECT</code>。</li>
+<li>插件通过 monkey-patch <code>EnterGame</code> / <code>SwitchAccount</code> 生效，属于对一条龙内部流程的补丁；
+一条龙升级后需要按新版本代码适配。</li>
+<li>只处理国服客户端（<code>cn</code>）的 miHoYo 账号弹窗；B 服、国际服走原生流程。</li>
+<li>账号掩码只写在本机 <code>plugin_data/zzz_saved_account/targets.json</code> 里，插件不联网、
+不上传任何账号信息。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">风险声明</h2><a id="user-content-风险声明" class="anchor" aria-label="Permalink: 风险声明" href="#风险声明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">插件会修改一条龙的登录/切换账号流程（<code>automation</code>）、做本地截图 OCR（<code>ocr</code>），
+并读写自己的数据目录 <code>plugin_data/zzz_saved_account/</code>（<code>filesystem</code>，仅这一个目录，
+不碰插件目录和一条龙配置以外的文件）。这些都是自动化操作，请自行评估账号风险；
+建议只在个人电脑上使用。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">许可</h2><a id="user-content-许可" class="anchor" aria-label="Permalink: 许可" href="#许可"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">MIT</p>
+</article></div>

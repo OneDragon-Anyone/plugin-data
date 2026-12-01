@@ -1,0 +1,124 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">米游社签到（mys_checkin）</h1><a id="user-content-米游社签到mys_checkin" class="anchor" aria-label="Permalink: 米游社签到（mys_checkin）" href="#米游社签到mys_checkin"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">一条龙运行时顺便完成米游社每日签到，全程不操作游戏（纯网络请求，子进程托管）。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能状态对账</h2><a id="user-content-功能状态对账" class="anchor" aria-label="Permalink: 功能状态对账" href="#功能状态对账"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>游戏签到</td>
+<td>✅ 实机验证</td>
+<td>2026-11-06 实机通过（含日志编码修复）</td>
+</tr>
+<tr>
+<td>米游币打卡 / 库街区</td>
+<td>✅ 已实现</td>
+<td>随签到链路执行</td>
+</tr>
+<tr>
+<td>GUI 配置页</td>
+<td>✅ 实机验证</td>
+<td>2026-11-08 实机通过：设置页内手机号验证码登录 + 签到选项</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="mys_checkin/assets/ui/setting_page.png"><img src="mys_checkin/assets/ui/setting_page.png" alt="设置页" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="mys_checkin/assets/ui/cover.png"><img src="mys_checkin/assets/ui/cover.png" alt="cover" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能</h2><a id="user-content-功能" class="anchor" aria-label="Permalink: 功能" href="#功能"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>游戏签到领福利</strong>：绝区零 / 原神 / 崩坏:星穹铁道 / 崩坏3，自动识别全部已绑定角色</li>
+<li><strong>米游币打卡</strong>：多分区打卡，自动统计收益（可在工具配置关闭）</li>
+<li><strong>可选库街区</strong>：鸣潮 / 战双帕弥什每日补给（默认关闭，需单独登录后才可开启）</li>
+<li><strong>当日防重签</strong>：state.json 按天记录，同一天重复运行直接跳过</li>
+<li><strong>免维护续期</strong>：cookie_token 过期自动用 stoken 续期</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">内核</h2><a id="user-content-内核" class="anchor" aria-label="Permalink: 内核" href="#内核"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="mys_checkin/vendor/checkin.py">vendored checkin.py</a> 来自 <a href="https://github.com/Maratrain/DailyCheckIn">Maratrain/DailyCheckIn</a>（MIT License），单文件、仅依赖 <code>requests</code>（随基座环境自带）。版本基线见 <code>mys_checkin/vendor/README.md</code>，上游更新后替换该文件即可。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">首次使用（只需一次登录）</h2><a id="user-content-首次使用只需一次登录" class="anchor" aria-label="Permalink: 首次使用（只需一次登录）" href="#首次使用只需一次登录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">两种登录入口，<strong>只用手机号 + 短信验证码</strong>：</p>
+<ul dir="auto">
+<li><strong>GUI 设置页（推荐）</strong>：一条龙列表 → 米游社签到卡片右侧「设置」→ 输入手机号 → 发送验证码 → 输入 6 位短信码登录。登录后可在同一页面勾选签到游戏、开关米游币打卡、退出登录。</li>
+<li><strong>CLI 交互</strong>：</li>
+</ul>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python mys_checkin/mys_login.py           # 输入手机号 -&gt; 收码 -&gt; 输入 6 位验证码
+python mys_checkin/mys_login.py status    # 核对登录态与权限"><pre>python mys_checkin/mys_login.py           <span class="pl-c"><span class="pl-c">#</span> 输入手机号 -&gt; 收码 -&gt; 输入 6 位验证码</span>
+python mys_checkin/mys_login.py status    <span class="pl-c"><span class="pl-c">#</span> 核对登录态与权限</span></pre></div>
+<p dir="auto">登录状态存储在 <code>mys_checkin/vendor/config.json</code>（含 stoken 等凭据，<strong>已被 .gitignore 排除，不会提交</strong>）。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">为什么只做手机号登录</h3><a id="user-content-为什么只做手机号登录" class="anchor" aria-label="Permalink: 为什么只做手机号登录" href="#为什么只做手机号登录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">2026-09 起米哈游限制了 App 扫码换来的 stoken 权限：游戏签到能用，<strong>米游币打卡会直接报无权限</strong>。扫码还要求你在另一块屏幕上盯着二维码刷新，无头 / 远程 / 计划任务场景下体验很差。所以本插件不提供扫码路径，只保留权限完整、可脚本化的手机号登录。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">隐私</h3><a id="user-content-隐私" class="anchor" aria-label="Permalink: 隐私" href="#隐私"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>手机号只在本次进程内存里使用：<strong>不进命令行参数</strong>（避免 shell 历史与进程列表泄露）、<strong>不写入 config.json</strong></li>
+<li>终端回显只保留前 3 位，其余位一律不打印</li>
+<li><code>config.json</code> 只存 stoken / uid / mid / device_id 等凭据，且已被 <code>.gitignore</code> 排除</li>
+<li>发送验证码若被人机验证拦下（retcode <code>-3101</code>），去 <a href="https://user.mihoyo.com/#/login" rel="nofollow">user.mihoyo.com</a> 用同一手机号过滑块并点「获取验证码」（<strong>不要点登录</strong>），把收到的 6 位码输回插件即可，登录照样能完成</li>
+</ul>
+<blockquote>
+<p dir="auto">只想要游戏签到、不想开米游币：把 <code>config.json</code> 的 <code>mihoyo.bbs_checkin</code> 设为 <code>false</code>。短信登录具备完整权限，开着也不会失败，纯粹是省掉几次请求。</p>
+</blockquote>
+<blockquote>
+<p dir="auto">需要库街区（鸣潮 / 战双）或微博超话：这两个跟米游社是独立账号，插件自带的 <code>mys_login.py</code> 只管米游社。要用就走上游完整交互入口 <code>python mys_checkin/vendor/checkin.py login</code>（里面会问库街区和微博），登录后再把 <code>config.json</code> 里 <code>kuro.enabled</code> / <code>weibo.enabled</code> 设为 <code>true</code>。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">配置</h2><a id="user-content-配置" class="anchor" aria-label="Permalink: 配置" href="#配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>probe_mode</td>
+<td>关</td>
+<td>打开后只运行 <code>checkin.py test</code> 查询登录/签到状态，不真实签到。仅用于排查，长期开着等于没签</td>
+</tr>
+<tr>
+<td>timeout_seconds</td>
+<td>300</td>
+<td>子进程超时（米游币多分区打卡较慢，可调大）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">米游币开关、签到游戏列表可在 <strong>GUI 设置页</strong>直接调整；库街区 / 微博等其余开关在 <code>mys_checkin/vendor/config.json</code> 中调整（<code>kuro.enabled</code>、<code>weibo.enabled</code>）。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">运行结果</h2><a id="user-content-运行结果" class="anchor" aria-label="Permalink: 运行结果" href="#运行结果"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">每次运行写入 <code>.debug/mys_checkin/last_run.json</code>（状态、退出码、state 快照），签到明细见运行日志中 <code>[checkin]</code> 前缀行。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">风险说明</h2><a id="user-content-风险说明" class="anchor" aria-label="Permalink: 风险说明" href="#风险说明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>凭据（stoken/cookie）保存在本机 <code>mys_checkin/vendor/config.json</code>，请勿外传</li>
+<li>签到接口由上游工具维护，米哈游风控变化时需跟进上游更新</li>
+<li>本插件不读取、不上传任何游戏内数据</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">更新记录</h2><a id="user-content-更新记录" class="anchor" aria-label="Permalink: 更新记录" href="#更新记录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>0.2.0</strong>：新增 GUI 设置页（<code>mys_checkin_app_setting.py</code> + <code>mys_checkin_setting_interface.py</code>）：一条龙列表内直接手机号验证码登录/退出登录、勾选签到游戏、开关米游币打卡；号码不落盘不进配置，登录与配置复用同一 vendored 内核。2026-11-08 实机验证通过（入口：一条龙运行 → 米游社签到卡片右侧齿轮）</p>
+</li>
+<li>
+<p dir="auto"><strong>0.1.4</strong>：登录模块与文档中的号码回显统一为省略号形式</p>
+</li>
+<li>
+<p dir="auto"><strong>0.1.3</strong>：封面改为红紫金配色并统一到 <code>assets/ui/cover.png</code>（与其余插件同版式同路径：左侧标题栏 + 右侧环形主体），logo 一并移入 <code>assets/ui/</code></p>
+</li>
+<li>
+<p dir="auto"><strong>0.1.2</strong>：新增 <code>mys_login.py</code> 登录入口，只做手机号验证码登录（号码不落盘、不进命令行参数、回显省略），README 与摘要同步收敛为「仅手机号登录」；移除打包内冗余的 <code>assets/cover.png</code></p>
+</li>
+<li>
+<p dir="auto"><strong>0.1.1</strong>：新增封面与透明 logo；README 补充「扫码 vs 短信」权限差异与 <code>bbs_checkin</code> 联动说明；<code>probe_mode</code> 默认改为关闭（原默认打开会导致装完只查不签、静默无产出）</p>
+</li>
+<li>
+<p dir="auto"><strong>0.1.0</strong>：首版，vendored DailyCheckIn 内核，probe 默认开，state 防重签</p>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">许可</h2><a id="user-content-许可" class="anchor" aria-label="Permalink: 许可" href="#许可"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>本插件：见 <a href="LICENSE">LICENSE</a>（GPL-3.0）</li>
+<li>vendored checkin.py：MIT License（见 mys_checkin/vendor/LICENSE）</li>
+</ul>
+</article></div>

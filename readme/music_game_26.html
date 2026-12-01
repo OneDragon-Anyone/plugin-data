@@ -1,0 +1,82 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">音游（2.6）插件</h1><a id="user-content-音游26插件" class="anchor" aria-label="Permalink: 音游（2.6）插件" href="#音游26插件"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">绝区零一条龙第三方插件，用于 2.6 音游界面的轨道识别和自动按键。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能</h2><a id="user-content-功能" class="anchor" aria-label="Permalink: 功能" href="#功能"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>识别蓝、粉、绿三种音符颜色。</li>
+<li>支持三组监测点和两组监测点模式。</li>
+<li>默认按键映射：蓝色 <code>F</code>，粉色 <code>J</code>，绿色 <code>F+J</code>。</li>
+<li>支持调试截图，用于排查漏判。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">安装</h2><a id="user-content-安装" class="anchor" aria-label="Permalink: 安装" href="#安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">将插件包目录放到主程序：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ZenlessZoneZero-OneDragon/plugins/music_game_26/"><pre lang="text" class="notranslate"><code>ZenlessZoneZero-OneDragon/plugins/music_game_26/
+</code></pre></div>
+<p dir="auto">目录结构：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="plugins/
+└── music_game_26/
+    ├── plugin.json
+    ├── music_game_26_const.py
+    ├── music_game_26_factory.py
+    ├── music_game_26.py
+    ├── engine.py
+    ├── lane_worker.py
+    ├── keyboard_controller.py
+    ├── music_game_26_config.py
+    ├── music_game_26_app_setting.py
+    ├── music_game_26_interface.py
+    └── assets/
+        └── screen_info/
+            └── music_game_26.yml"><pre lang="text" class="notranslate"><code>plugins/
+└── music_game_26/
+    ├── plugin.json
+    ├── music_game_26_const.py
+    ├── music_game_26_factory.py
+    ├── music_game_26.py
+    ├── engine.py
+    ├── lane_worker.py
+    ├── keyboard_controller.py
+    ├── music_game_26_config.py
+    ├── music_game_26_app_setting.py
+    ├── music_game_26_interface.py
+    └── assets/
+        └── screen_info/
+            └── music_game_26.yml
+</code></pre></div>
+<p dir="auto">安装后刷新应用注册。插件 <code>DEFAULT_GROUP = True</code>，可以在“应用运行”中添加并启动。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">使用</h2><a id="user-content-使用" class="anchor" aria-label="Permalink: 使用" href="#使用"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>手动进入游戏内 2.6 音游界面。</li>
+<li>在一条龙“应用运行”中添加 <code>音游（2.6）</code>。</li>
+<li>点击开始运行。</li>
+<li>需要停止时点击停止，插件会释放按键并结束识别线程。</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">配置</h2><a id="user-content-配置" class="anchor" aria-label="Permalink: 配置" href="#配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">运行后会使用应用配置：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="config/{实例}/one_dragon/music_game_26.yml"><pre lang="text" class="notranslate"><code>config/{实例}/one_dragon/music_game_26.yml
+</code></pre></div>
+<p dir="auto">常用配置：</p>
+<ul dir="auto">
+<li><code>roi_mode</code>：<code>triple</code> 或 <code>dual</code>。</li>
+<li><code>frame_interval_sec</code>：截图间隔，默认 <code>0.008</code>。</li>
+<li><code>debug_dump_unknown</code>：保存调试截图。</li>
+<li><code>key_mapping</code>：颜色到按键映射。</li>
+<li><code>head_hsv</code>、<code>hold_start_hsv</code>、<code>tail_hsv</code>：HSV 判定范围。</li>
+</ul>
+<p dir="auto">ROI 配置随插件发布：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="music_game_26/assets/screen_info/music_game_26.yml"><pre lang="text" class="notranslate"><code>music_game_26/assets/screen_info/music_game_26.yml
+</code></pre></div>
+<p dir="auto">插件启动时会把这份 ROI 注册到当前 <code>ScreenLoader</code> 内存，无需修改主程序 <code>assets/</code>。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">开发命令</h2><a id="user-content-开发命令" class="anchor" aria-label="Permalink: 开发命令" href="#开发命令"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">同步 manifest：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python scripts/sync_manifest.py"><pre>python scripts/sync_manifest.py</pre></div>
+<p dir="auto">生成 const：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python scripts/generate_const.py"><pre>python scripts/generate_const.py</pre></div>
+<p dir="auto">校验：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python scripts/validate_plugin.py --strict"><pre>python scripts/validate_plugin.py --strict</pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">发布</h2><a id="user-content-发布" class="anchor" aria-label="Permalink: 发布" href="#发布"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">推送 <code>v*</code> tag 后，GitHub Actions 会校验插件并自动创建 Release：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git tag v0.1.0
+git push origin v0.1.0"><pre>git tag v0.1.0
+git push origin v0.1.0</pre></div>
+<p dir="auto">Registry 使用 GitHub Release 的源码包作为下载源。</p>
+</article></div>

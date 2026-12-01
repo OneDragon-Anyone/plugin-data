@@ -1,0 +1,76 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">zzzod-plugin-achievement-scan 绝区零一条龙 · 成就扫描器插件</h1><a id="user-content-zzzod-plugin-achievement-scan-绝区零一条龙--成就扫描器插件" class="anchor" aria-label="Permalink: zzzod-plugin-achievement-scan 绝区零一条龙 · 成就扫描器插件" href="#zzzod-plugin-achievement-scan-绝区零一条龙--成就扫描器插件"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">自动打开游戏成就页，按 4 个大分类（故事/城市/战术/探索）× 左侧系列列表逐个扫描，
+OCR 匹配内置成就库（815 条，数据跟随黎愔站点 v3.2），输出：</p>
+<ul dir="auto">
+<li><code>liyin.achievement.&lt;时间戳&gt;.json</code> — 可直接导入 <a href="https://zzz.liyin.space/" rel="nofollow">黎愔成就</a>（成就界面 → 导入）</li>
+<li><code>scan_report.&lt;时间戳&gt;.md</code> — 按系列进度 + 已完成明细</li>
+</ul>
+<p dir="auto">输出目录：一条龙安装目录 <code>.debug/achievement_exports/</code>（中断也会兜底落盘已扫数据）。</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="achievement_scan/assets/ui/cover.png"><img src="achievement_scan/assets/ui/cover.png" alt="cover" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">原理</h2><a id="user-content-原理" class="anchor" aria-label="Permalink: 原理" href="#原理"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>导航：<code>BackToNormalWorld</code> → <code>GotoMenu</code> → 菜单底部横带 OCR 找「成就」入口 →
+标题锚定校验（顶部「完成数」/分类页签名）→ 大分类页签切换 → 左侧系列列表逐个点击 →
+右侧成就列表滚动扫描</li>
+<li>识别：框架归一化 1920x1080 截图 → 全图 OCR → 按行距聚成成就块 →
+成就名精确/模糊匹配（difflib ≥ 0.72），6 组同名成就用描述消歧</li>
+<li>完成态：成就行右端（x 1540~1810）绿色 ✓ 徽章检测（HSV 绿相 + 占比阈值）</li>
+<li>翻页：<code>ctx.controller.scroll</code> + 连续 4 轮无新增判到底 + 200 轮安全阀</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">实测精度（2026-11-06 实机 E2E）</h2><a id="user-content-实测精度2026-11-06-实机-e2e" class="anchor" aria-label="Permalink: 实测精度（2026-11-06 实机 E2E）" href="#实测精度2026-11-06-实机-e2e"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>识别 628/815：缺口 187 = <strong>隐藏未完成成就</strong>（游戏内显示 ？??，OCR 天然不可见），属预期上限</li>
+<li>完成判定 480 vs 游戏成就页顶部「完成数」金标准 491 ≈ <strong>98% 对账</strong></li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> 可能漏扫（请对账后再用）</h2><a id="user-content-️-可能漏扫请对账后再用" class="anchor" aria-label="Permalink: ⚠️ 可能漏扫（请对账后再用）" href="#️-可能漏扫请对账后再用"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">OCR 扫描不是 100% 精确，以下情况会漏：</p>
+<ol dir="auto">
+<li><strong>隐藏未完成成就</strong>（显示 ？??）：必然识别不到，不影响已完成对账</li>
+<li><strong>滚动边缘行</strong>：翻页交界处的成就可能因截断漏识别（实测差 ~11/491 ≈ 2%）</li>
+<li><strong>OCR 误读</strong>：个别名字识别偏差导致匹配失败（同名成就已用描述消歧，仍有小概率）</li>
+<li><strong>游戏 UI 改版</strong>：版本更新调整成就页布局时需要重新校准</li>
+</ol>
+<p dir="auto"><strong>对账方法</strong>：扫描完成后，对照游戏成就页顶部的「完成数」数字。
+导出报告里的「判定已完成」总数与之相差 &gt;5 个时，建议重扫一次（重扫可覆盖）。</p>
+<p dir="auto"><strong>发现漏扫 / 结果不对？提交反馈时请附</strong>：</p>
+<ol dir="auto">
+<li><strong>实机运行日志</strong>：一条龙安装目录下 <code>config/&lt;实例&gt;/log/log.txt</code>
+（Windows 通常为 <code>config/01/log/log.txt</code>），含 <code>[成就扫描]</code> 前缀的行是本插件输出</li>
+<li><strong>录屏</strong>（强烈建议）：从插件开始运行到结束的完整录屏，能看到成就页滚动过程即可
+（OBS / Win+G 屏幕录制均可）</li>
+<li>导出的 <code>scan_report.*.md</code> 与 <code>liyin.achievement.*.json</code></li>
+<li>环境信息：游戏分辨率（须 16:9）、基座版本、插件版本</li>
+</ol>
+<p dir="auto">到 <a href="https://github.com/idk500/zzzod-plugin-achievement-scan/issues">GitHub Issues</a> 提交，
+带齐以上材料基本可以一次定位。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">安装</h2><a id="user-content-安装" class="anchor" aria-label="Permalink: 安装" href="#安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">把 <code>achievement_scan/</code> 放入一条龙 <code>plugins/</code> 目录（或等插件仓库上架后一键安装）。
+<code>defaultGroup=false</code>：不进一条龙自动链，GUI 里手动运行。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">数据更新</h2><a id="user-content-数据更新" class="anchor" aria-label="Permalink: 数据更新" href="#数据更新"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">上游（Ticca-Liyin/zzz.liyin.space）出新版本成就后，更新
+<code>achievement_scan/data/*.json</code> 即可（jsdelivr fastly 镜像拉取）。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">推荐工具（友链支持）</h2><a id="user-content-推荐工具友链支持" class="anchor" aria-label="Permalink: 推荐工具（友链支持）" href="#推荐工具友链支持"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong><a href="https://zzz.liyin.space/" rel="nofollow">黎愔成就（zzz.liyin.space）</a></strong> —— 绝区零成就进度管理与统计站点，
+本插件的成就库与导出格式均来自它，扫描结果在其「成就界面 → 导入」一键同步。
+成就数据版权归站点作者（Ticca-Liyin）所有，感谢开源。</li>
+<li><strong><a href="https://github.com/idk500/zzzod-plugin-inventory-scan">仓库扫描器 zzzod-plugin-inventory-scan</a></strong> ——
+同系列插件：自动扫描仓库中的代理人/驱动盘/音擎并导出清单。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">AI 工具友链</h3><a id="user-content-ai-工具友链" class="anchor" aria-label="Permalink: AI 工具友链" href="#ai-工具友链"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong><a href="https://www.workbuddy.cn/events/invite?inviteCode=bz944mufovr" rel="nofollow">WorkBuddy</a></strong> —— 腾讯出品的全场景 AI 工作台，本插件的设计、编码、测试与发版流程均在其 AI 助手协助下完成。</li>
+<li><strong><a href="https://zcode.z.ai/invite/F9M8N3LD" rel="nofollow">ZCode</a></strong> —— 智谱 GLM 编程助手，本项目的代码生成与重构主力。</li>
+<li><strong><a href="https://kimi-bot.com/activities/zh-cn/invite/share?scenario=subscribe&amp;from=share_poster&amp;invitation_code=VFU7S5" rel="nofollow">Kimi</a></strong> —— Moonshot AI 助手，长文档阅读与资料调研好帮手。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">遇到问题？推荐 AI 自助排查 + 社区协作</h2><a id="user-content-遇到问题推荐-ai-自助排查--社区协作" class="anchor" aria-label="Permalink: 遇到问题？推荐 AI 自助排查 + 社区协作" href="#遇到问题推荐-ai-自助排查--社区协作"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">本项目由 AI 协作开发，同样推荐你用 AI 自主解决问题，把维护精力留给真正的疑难：</p>
+<ol dir="auto">
+<li><strong>AI 自助排查</strong>：把运行日志（<code>config/&lt;实例&gt;/log/log.txt</code>）与现象描述投喂给顺手的 AI 助手
+（WorkBuddy / ZCode / Kimi 均可，见上方友链），大多数环境与配置问题都能直接定位解决。</li>
+<li><strong>提交 Issue</strong>：AI 排查无法解决时再提 issue，漏扫类问题请务必附实机日志与录屏（见上节）。</li>
+<li><strong>欢迎本地验证过的 PR</strong>：修复类 PR 请先本地实测通过，描述中附验证环境与运行日志片段。</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="LICENSE">GPL-3.0</a></p>
+</article></div>

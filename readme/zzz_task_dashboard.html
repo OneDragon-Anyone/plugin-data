@@ -1,0 +1,161 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">任务完成看板（zzz_task_dashboard）</h1><a id="user-content-任务完成看板zzz_task_dashboard" class="anchor" aria-label="Permalink: 任务完成看板（zzz_task_dashboard）" href="#任务完成看板zzz_task_dashboard"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<blockquote>
+<p dir="auto"><strong>这是一个只读的查看工具，不是自动化脚本。</strong> 它不改一条龙的任何流程，不启动游戏、不点击、不执行日常任务；只读取一条龙自己写的配置文件，把结果显示成一张表。</p>
+</blockquote>
+<p dir="auto">给「绝区零一条龙」用的插件：<strong>一张表看完所有实例今天勾选了哪些任务、哪些已经做完了。</strong></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">它做了什么</h2><a id="user-content-它做了什么" class="anchor" aria-label="Permalink: 它做了什么" href="#它做了什么"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>行为</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>往左侧导航加一页「任务看板」</td>
+<td>插件加载后自动添加，点开才采集数据</td>
+</tr>
+<tr>
+<td>读取每个实例勾选了哪些任务</td>
+<td>读 <code>config/&lt;实例号&gt;/one_dragon/_group.yml</code></td>
+</tr>
+<tr>
+<td>读取每项任务今天的运行结果</td>
+<td>读 <code>config/&lt;实例号&gt;/app_run_record/&lt;应用ID&gt;.yml</code></td>
+</tr>
+<tr>
+<td>显示汇总与表格</td>
+<td>游戏日、完成数、每实例完成数、每项任务的状态与完成时刻</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>它不会做的事</strong>：不启动/操作游戏、不触发任何应用执行、不写入一条龙的配置、不联网、不收集任何信息。</p>
+<p dir="auto">数据只在内存里存在，关掉窗口就没了；插件没有自己的数据目录，卸载后不会留下任何文件。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">安装</h2><a id="user-content-安装" class="anchor" aria-label="Permalink: 安装" href="#安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>把整个 <code>zzz_task_dashboard</code> 文件夹放进一条龙的 <code>plugins</code> 目录；</li>
+<li><strong>完全退出</strong>一条龙（不是最小化）再重新打开，插件在启动时加载；</li>
+<li>左侧导航会多出「任务看板」，位置在「画中画」下面、「点赞」上面。</li>
+</ol>
+<p dir="auto">日志里能看到：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="任务完成看板：已添加到侧栏「任务看板」"><pre class="notranslate"><code>任务完成看板：已添加到侧栏「任务看板」
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">三种打开方式</h2><a id="user-content-三种打开方式" class="anchor" aria-label="Permalink: 三种打开方式" href="#三种打开方式"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">方式一：侧栏「任务看板」（推荐）</h3><a id="user-content-方式一侧栏任务看板推荐" class="anchor" aria-label="Permalink: 方式一：侧栏「任务看板」（推荐）" href="#方式一侧栏任务看板推荐"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">点左侧「任务看板」，切走再切回来会重新采集一次。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">方式二：一条龙「应用运行」</h3><a id="user-content-方式二一条龙应用运行" class="anchor" aria-label="Permalink: 方式二：一条龙「应用运行」" href="#方式二一条龙应用运行"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">左侧「应用运行」→ 找到「任务完成看板」→ 运行。窗口会以一条龙主窗口为父窗口弹出。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">方式三：独立窗口（可选，不用打开一条龙主界面）</h3><a id="user-content-方式三独立窗口可选不用打开一条龙主界面" class="anchor" aria-label="Permalink: 方式三：独立窗口（可选，不用打开一条龙主界面）" href="#方式三独立窗口可选不用打开一条龙主界面"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="&lt;一条龙目录&gt;\.venv\Scripts\pythonw.exe &lt;一条龙目录&gt;\plugins\zzz_task_dashboard\standalone.py"><pre class="notranslate"><code>&lt;一条龙目录&gt;\.venv\Scripts\pythonw.exe &lt;一条龙目录&gt;\plugins\zzz_task_dashboard\standalone.py
+</code></pre></div>
+<p dir="auto">会先出现「正在读取一条龙配置，请稍候…」，几秒后变成看板窗口。这条路只读取配置，同样不会启动游戏。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">怎么看</h2><a id="user-content-怎么看" class="anchor" aria-label="Permalink: 怎么看" href="#怎么看"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>每一行是一项任务（顺序就是你在一条龙里排的顺序）；</li>
+<li>每一列是一个实例（<code>实例 01</code>、<code>实例 02</code>……）；</li>
+<li>顶部汇总：<code>游戏日 20261112 · 共完成 17 / 18 项</code>，下面按实例列出 <code>8/9</code>、<code>9/9</code>；</li>
+<li>默认只显示<strong>至少有一个实例勾选</strong>的任务；取消左下角「只看已勾选任务」可以看全部；</li>
+<li>窗口开着时每 30 秒自动刷新，也可以点「刷新」。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">单元格的含义</h3><a id="user-content-单元格的含义" class="anchor" aria-label="Permalink: 单元格的含义" href="#单元格的含义"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>显示</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>✓ 11-13 18:27</code></td>
+<td>已完成，后面是完成的日期与时刻</td>
+</tr>
+<tr>
+<td><code>✗ 11-13 18:27</code></td>
+<td>运行过但失败了</td>
+</tr>
+<tr>
+<td>未运行</td>
+<td>勾选了，但今天还没跑</td>
+</tr>
+<tr>
+<td>运行中</td>
+<td>正在跑</td>
+</tr>
+<tr>
+<td>未勾选</td>
+<td>这个实例没勾这项任务</td>
+</tr>
+<tr>
+<td>无记录</td>
+<td>勾选了但读不到运行记录（极少见）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">鼠标悬停可以看更完整的运行信息。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">展开详情</h3><a id="user-content-展开详情" class="anchor" aria-label="Permalink: 展开详情" href="#展开详情"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">任务名前面带 <code>▸</code> 的可以点开——点一下任务名，下方会展开这个任务在各个实例上的配置细节，再点一下收起。</p>
+<p dir="auto">目前支持这类详情的任务：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>展开后能看到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>体力刷取（<code>charge_plan</code>）</td>
+<td>每条计划：区域 · 任务名（难度）、已运行/计划次数；电量不足时的恢复方式；双倍活动、循环执行、跳过计划、每日重置等开关</td>
+</tr>
+<tr>
+<td>迷失之地（<code>lost_void</code>）</td>
+<td>任务名、挑战配置、每天计划次数</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">详情同样只读，数据来自 <code>config/&lt;实例号&gt;/one_dragon/&lt;应用ID&gt;.yml</code>；没有配置时显示「还没有配置…计划」。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">数据来源与「游戏日」</h2><a id="user-content-数据来源与游戏日" class="anchor" aria-label="Permalink: 数据来源与「游戏日」" href="#数据来源与游戏日"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>勾选了哪些任务</td>
+<td><code>config/&lt;实例号&gt;/one_dragon/_group.yml</code> 的 <code>app_list</code></td>
+</tr>
+<tr>
+<td>今天是否完成</td>
+<td><code>config/&lt;实例号&gt;/app_run_record/&lt;应用ID&gt;.yml</code></td>
+</tr>
+<tr>
+<td>任务详情（体力、迷失之地）</td>
+<td><code>config/&lt;实例号&gt;/one_dragon/&lt;应用ID&gt;.yml</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">完成状态用的是每项应用自己的「游戏日」判断（区服有凌晨刷新之类的偏移），所以和一条龙「今天会不会跳过这个应用」的判断基本一致，不会出现看板说做完了、一条龙又跑一遍的情况。</p>
+<p dir="auto">有一个例外：**体力刷取（<code>charge_plan</code>）**每次初始化都会把自己的运行记录重置成「未运行」，一条龙就是靠这一点让它每天反复执行。所以看板对这项不使用记录里的状态，而是看记录里的日期和运行时间——只要今天跑过就显示完成时刻，这样才不会把它一直显示成「未运行」。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">权限说明</h2><a id="user-content-权限说明" class="anchor" aria-label="Permalink: 权限说明" href="#权限说明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>plugin.json</code> 里声明的风险项是 <code>filesystem</code>：插件需要读取一条龙工作目录下 <code>config/&lt;实例号&gt;/</code> 里的上述配置与运行记录文件。除此之外不读写任何其他位置，也不写文件。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">常见问题</h2><a id="user-content-常见问题" class="anchor" aria-label="Permalink: 常见问题" href="#常见问题"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>应用运行里没有「任务完成看板」</strong>
+说明插件没被加载。看 <code>.log/log.txt</code> 里有没有 <code>发现 x 个独立应用</code>，以及插件目录是不是少放了 <code>factory.py</code> / <code>const.py</code>（这两个文件名必须原样）。</p>
+<p dir="auto"><strong>侧栏没有「任务看板」</strong>
+看日志有没有 <code>任务完成看板：已添加到侧栏</code>。如果没有，通常是插件加载时主窗口还没建好，重启一次一条龙即可。</p>
+<p dir="auto"><strong>点运行后窗口没出现</strong>
+看日志里有没有 <code>任务完成看板：已请求打开窗口</code>。有的话按 Alt+Tab 找一下，窗口可能被主界面挡住或开到了副屏。</p>
+<p dir="auto"><strong>数字和一条龙界面对不上</strong>
+看板读的是磁盘上的文件。刚在界面里改了勾选还没写回时，等一下再点「刷新」。</p>
+<p dir="auto"><strong>想给别的账号加实例</strong>
+在一条龙「设置 → 实例」里加实例并勾上「加入一条龙」，看板会按实例自动多出一列。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">卸载</h2><a id="user-content-卸载" class="anchor" aria-label="Permalink: 卸载" href="#卸载"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">直接删除 <code>plugins\zzz_task_dashboard</code> 目录并重启一条龙即可，不会残留配置或数据。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">MIT</p>
+</article></div>

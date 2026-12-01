@@ -1,0 +1,265 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">zzzod-plugin-bangboo-companion · 运行指示器</h1><a id="user-content-zzzod-plugin-bangboo-companion--运行指示器" class="anchor" aria-label="Permalink: zzzod-plugin-bangboo-companion · 运行指示器" href="#zzzod-plugin-bangboo-companion--运行指示器"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">桌面小信号灯：把一条龙的运行状态变成远处一眼能看清的信号（默认是一个悬浮小机器人，也能切成三色灯柱），出异常会主动闪灯提醒。</p>
+<p dir="auto">读的是真实运行信号（运行状态 / 运行记录 / 监控状态），不操作游戏、不占一条龙链位。</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="bangboo_companion/assets/ui/cover.png"><img src="bangboo_companion/assets/ui/cover.png" alt="cover" style="max-width: 100%;"></a></p>
+<blockquote>
+<p dir="auto">老名字叫「邦布安灯」。设计思路借鉴工厂的安灯（Andon）系统：状态可视、异常呼叫、应答复位；名字改通俗了，行为没变。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">灯语</h2><a id="user-content-灯语" class="anchor" aria-label="Permalink: 灯语" href="#灯语"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">同一套状态，两种外观表达：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>Fairy 形象（默认）</th>
+<th>三色灯柱</th>
+<th>什么时候出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待机</td>
+<td><strong>原版蓝 + 打盹</strong>：眼睑慢慢闭到半睁，像在打瞌睡</td>
+<td>全暗</td>
+<td>没在跑东西</td>
+</tr>
+<tr>
+<td>运行中</td>
+<td><strong>原版蓝 + 睁眼</strong>：眼睛睁着呼吸，睫毛环缓慢转</td>
+<td>绿亮</td>
+<td>点「开始」跑一条龙，或跑任意单个应用；文字区显示当前应用与已用时</td>
+</tr>
+<tr>
+<td>注意</td>
+<td><strong>转琥珀 + 皱眉</strong>：上眼睑两侧下垂，眉头来回皱</td>
+<td>黄亮</td>
+<td>运行页点了「暂停」；或出现卡死前兆：画面连续静止 / 日志停滞 / 单轮跑太久</td>
+</tr>
+<tr>
+<td>异常</td>
+<td><strong>转血红 + 愤怒</strong>：上下眼睑挤成一条缝、轻微发抖，叠一层<strong>雪花闪烁</strong>（模拟信号丢失，每 1.3 秒一次强雪花并撕裂画面）</td>
+<td>红闪</td>
+<td>本轮跑失败（或没能启动）、某个应用运行失败、监控判定卡死并杀了进程；同时蜂鸣，没应答就每分钟再响一次</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>睁眼闭眼就是状态</strong>：待机在打盹（眼睛眯着甚至闭上），跑起来才是清醒睁眼，都是原版那身蓝；只有「要你确认」和「我出问题了」才换色——琥珀皱眉、血红愤怒加雪花。这样平时它一直是那只 Fairy，出事时才会「急眼」。</p>
+<p dir="auto">形象本身一直有动作：四层眼白错相呼吸、睫毛环缓慢自转、随机涟漪与眨眼、偶发花屏（仿真老式显示器）。</p>
+<p dir="auto">红灯的处理方式：</p>
+<ul dir="auto">
+<li><strong>没应答</strong>：红灯闪烁 + 蜂鸣（设置页可关声音，右键菜单可临时静音）</li>
+<li><strong>左键点一下灯牌 = 我知道了</strong>：停止闪烁与蜂鸣，显示「异常·已应答」，应答时间记到 <code>andon_events.jsonl</code></li>
+<li><strong>自动复位</strong>：应答后 2 分钟自动回落；点「开始」跑新一轮也会立即复位</li>
+<li>手动按「暂停/停止」<strong>不算失败</strong>，不会亮红灯</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">交互</h2><a id="user-content-交互" class="anchor" aria-label="Permalink: 交互" href="#交互"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左键单击</td>
+<td>应答当前告警</td>
+</tr>
+<tr>
+<td>左键拖动</td>
+<td>挪位置（松手记住坐标）</td>
+</tr>
+<tr>
+<td>右键菜单</td>
+<td>应答告警 / 静音切换 / 隐藏面板 / 退出</td>
+</tr>
+<tr>
+<td>应用列表里「运行指示器」跑一次</td>
+<td>显示灯牌；再跑一次隐藏（不进一条龙链）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">默认开机（打开程序）就把灯牌摆在屏幕右下角，灰灯待机——想看它在不在，一眼就知道。不想要可以在设置页关掉「启动时显示灯牌」。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">信号源（全部只读）</h2><a id="user-content-信号源全部只读" class="anchor" aria-label="Permalink: 信号源（全部只读）" href="#信号源全部只读"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>信号</th>
+<th>来源</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全局运行状态</td>
+<td><code>run_context</code>（运行 / 暂停 / 停止）</td>
+<td><strong>主要判据</strong>：覆盖一条龙链本身，链跑起来就亮绿，暂停变黄</td>
+</tr>
+<tr>
+<td>应用事件</td>
+<td><code>应用开始运行</code> / <code>应用停止运行</code>（带 app_id）</td>
+<td>即时更新当前应用名与耗时</td>
+</tr>
+<tr>
+<td>运行记录</td>
+<td><code>config/&lt;实例&gt;/app_run_record/*.yml</code> 的 <code>run_status</code>（0 未跑 / 1 成功 / 2 失败 / 3 运行中）</td>
+<td>失败判红；<code>3</code> 兜底绿灯（GUI 中途启动也能亮）</td>
+</tr>
+<tr>
+<td>监控状态</td>
+<td><code>.debug/monitor/monitor_status.json</code>（<code>still_streak</code> / <code>log_stall_min</code> / <code>elapsed_min</code>）</td>
+<td>黄灯前兆（需监控脚本在跑，文件 3 分钟内更新才采信）</td>
+</tr>
+<tr>
+<td>监控结论</td>
+<td><code>.debug/monitor/monitor_result.json</code>（<code>stuck_frame</code> 等）</td>
+<td>红灯（15 分钟内的事故判为「新事故」）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">状态仲裁优先级：<strong>红 &gt; 黄 &gt; 绿 &gt; 灰</strong>；链内子应用密集启停按 2.5 秒去抖，灯不会来回跳。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">设置页</h2><a id="user-content-设置页" class="anchor" aria-label="Permalink: 设置页" href="#设置页"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>启动时显示灯牌</td>
+<td>默认开。关掉后只有运行时才出现</td>
+</tr>
+<tr>
+<td>面板外观</td>
+<td>Fairy 形象（默认）/ 三色灯柱</td>
+</tr>
+<tr>
+<td>面板大小（%）</td>
+<td>60 ~ 200，默认 100；也可在灯牌上滚轮缩放</td>
+</tr>
+<tr>
+<td>红灯蜂鸣</td>
+<td>默认开；没应答每分钟重提醒</td>
+</tr>
+<tr>
+<td>显示中文应用名</td>
+<td>关掉则显示内部英文标识</td>
+</tr>
+<tr>
+<td>画面静止阈值</td>
+<td>监控连续静止多少次采样算卡住（默认 6）</td>
+</tr>
+<tr>
+<td>日志停滞阈值</td>
+<td>默认 8 分钟</td>
+</tr>
+<tr>
+<td>单轮超时阈值</td>
+<td>默认 45 分钟</td>
+</tr>
+<tr>
+<td>重置灯牌位置</td>
+<td>回屏幕右下角</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">数据与留痕</h2><a id="user-content-数据与留痕" class="anchor" aria-label="Permalink: 数据与留痕" href="#数据与留痕"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>状态变化 / 告警 / 应答写入 <code>plugin_data/bangboo_companion/andon_events.jsonl</code>（每行一条 JSON）</li>
+<li>灯牌坐标、声音与阈值存插件配置（<code>config/&lt;实例&gt;/bangboo_companion.yml</code>）</li>
+<li>不写任何游戏配置、不注入 assets，只读运行记录与监控文件</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能状态对账</h2><a id="user-content-功能状态对账" class="anchor" aria-label="Permalink: 功能状态对账" href="#功能状态对账"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>状态</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四态渲染（待机/绿/黄/红闪）</td>
+<td>✅ 截图验证</td>
+<td>2026-11-25 灯牌逐态截图巡检（含闪烁像素序列 58↔255）</td>
+</tr>
+<tr>
+<td>一条龙整体状态（运行→绿 / 暂停→黄 / 失败→红 / 手动停止→不报警）</td>
+<td>✅ 真实上下文验证</td>
+<td>2026-11-26 探针 <code>probe_indicator_ui.py</code> 逐态断言通过</td>
+</tr>
+<tr>
+<td>事件总线联动（START→绿 / STOP→去抖回待机）</td>
+<td>✅ 真实上下文验证</td>
+<td>真实 ZContext 派发事件，灯牌状态与截图一致</td>
+</tr>
+<tr>
+<td>运行失败→红灯、点击应答→已应答→复位</td>
+<td>✅ 引擎自测 + 面板截图</td>
+<td><code>scripts/test_andon_engine.py</code> 8 项全过</td>
+</tr>
+<tr>
+<td>监控前兆→黄灯、监控击杀→红灯</td>
+<td>✅ 引擎自测（真实 monitor 文件格式）</td>
+<td>同上第 5/6 项</td>
+</tr>
+<tr>
+<td>设置页 9 张卡片可渲染</td>
+<td>✅ 真实界面构建验证</td>
+<td>2026-11-26 修复 <code>FluentIcon.SPEAKER</code> 不存在导致整页空白的问题；同轮验证外观/大小两卡</td>
+</tr>
+<tr>
+<td>缩放 60% / 100% / 160% 与外观切换</td>
+<td>✅ 真实窗口截图</td>
+<td>2026-11-26 <code>probe_indicator_scale.py</code> 逐档连拍，缩放后仍贴右下角、不越屏</td>
+</tr>
+<tr>
+<td>缩放与外观记忆</td>
+<td>✅ 读回落盘配置验证</td>
+<td>同上，<code>panel_scale</code> / <code>panel_style</code> 写入 <code>bangboo_companion.yml</code></td>
+</tr>
+<tr>
+<td>红灯蜂鸣</td>
+<td><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> 代码路径已验证，未逐次实听</td>
+<td><code>winsound.MessageBeep</code>，默认开</td>
+</tr>
+<tr>
+<td>拖动记忆坐标 / 隐藏 / 退出</td>
+<td><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> 代码路径已验证，未逐项手测</td>
+<td>—</td>
+</tr>
+<tr>
+<td>一条龙整轮 E2E</td>
+<td>⏳ 待正轮观测</td>
+<td>02:04 正轮即天然验证窗口</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">机制说明</h2><a id="user-content-机制说明" class="anchor" aria-label="Permalink: 机制说明" href="#机制说明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>插件工厂在 GUI 启动或插件刷新时注册事件监听，并在 GUI 会话里自动把灯牌摆出来；灯牌是独立 daemon 线程内的 Tk 无边框置顶窗口</li>
+<li><strong>一条龙链本身不派发应用事件</strong>（上游基座 <code>OneDragonApp</code> 覆写 <code>handle_init</code> 未调 <code>super()</code>），所以绿灯主判据是轮询 <code>run_context</code> 的全局运行状态，不依赖事件</li>
+<li>采样与 UI 刷新都在 Tk 线程内（每 0.5~1 秒一拍），事件回调只写内存，不跨线程碰 Tk</li>
+<li>红灯判据只认<strong>本次会话开始之后</strong>产生的失败，避免启动时把当天早些时候的失败当成新告警</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">已知限制</h2><a id="user-content-已知限制" class="anchor" aria-label="Permalink: 已知限制" href="#已知限制"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>黄灯里的「卡死前兆」依赖监控脚本（<code>monitor_stuck2.py</code>）在跑；没监控时黄灯只剩「暂停」一种来源</li>
+<li>红灯是「跑失败 / 被杀」这类硬信号，不做语义级失败归因；细节还得看日志</li>
+<li>同一次失败应答后不重复报警；同一应用同一天再次失败且时间戳变化，会作为新告警亮起</li>
+<li>灯牌是独立顶层窗口，全屏独占（真全屏）游戏下看不见，建议游戏开无边框窗口</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">更新历史</h2><a id="user-content-更新历史" class="anchor" aria-label="Permalink: 更新历史" href="#更新历史"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>v0.6.0</strong>：Fairy 会打盹、会急眼——待机原版蓝眯眼打盹，运行中睁眼呼吸，注意转琥珀皱眉，异常转血红、上下眼睑挤成一条缝（愤怒）并叠雪花闪烁模拟信号丢失 + 轻微发抖</li>
+<li><strong>v0.5.0</strong>：形象按原版 HDD 界面的 Fairy 重画——四瓣暗角（圆 ∪ 圆角方块的并集）、四层眼白错相呼吸、睫毛环自转、涟漪、近乎平的弧线眼睑与眨眼、偶发花屏；几何全部按实机录像逐像素标定</li>
+<li><strong>v0.4.0</strong>：形象换成悬浮小机器人（Fairy 风格，眼睛/光晕表状态），旧三色灯柱保留为可选项；面板大小可调（滚轮或设置页 60%~200%），缩放按目标像素重绘不发糊</li>
+<li><strong>v0.3.0</strong>：改名「运行指示器」；绿灯改由全局运行状态驱动（一条龙整轮可见）；暂停亮黄、链级失败亮红；启动即显示灯牌（可关）；修设置页整页空白（图标名不存在）</li>
+<li><strong>v0.2.0</strong>：从「跳舞装饰」重构为信号灯（四态 + 监控联动 + 应答闭环 + 声音），移除 GIF 素材与舞者模块</li>
+<li>v0.1.1：修复事件配对与打包规范</li>
+<li>v0.1.0：首版桌面跳舞</li>
+</ul>
+</article></div>

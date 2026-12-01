@@ -1,0 +1,133 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">危局强袭战 (Deadly Assault)</h1><a id="user-content-危局强袭战-deadly-assault" class="anchor" aria-label="Permalink: 危局强袭战 (Deadly Assault)" href="#危局强袭战-deadly-assault"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">《绝区零》危局强袭战（试炼模式）全流程自动化挑战插件，遵循 OneDragon 第三方插件规范开发。</p>
+<blockquote>
+<p dir="auto">💡 若希望在同一天一条龙中把「生成算队」前置到日常最开头执行，可搭配使用前置插件：<a href="https://github.com/PoorKid1112/zzz-deadly-assault-prepare">危局强袭战-预处理 (<code>deadly_assault_prepare</code>)</a>；或者直接在插件设置中开启「分天运行模式」由本插件单插件分两天完成。</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">核心功能</h2><a id="user-content-核心功能" class="anchor" aria-label="Permalink: 核心功能" href="#核心功能"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>
+<p dir="auto"><strong>入场与主界面预检</strong> (Step 1 - Step 6)：</p>
+<ul dir="auto">
+<li>从大世界或快捷手册自动导航进入「快捷手册 - 作战 -&gt; 危局强袭战（试炼）」并确认传送。</li>
+<li>进入主界面后双帧扫描下方 3 个首领槽位：若均无 <code>EMPTY</code> 且已有成绩，直接跳过配队与战斗进入领奖/结束。</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><strong>智能配队推荐与免等待跳过</strong> (Step 6 - Step 12)：</p>
+<ul dir="auto">
+<li>打开「配队指引」，自动关闭可能出现的「规则说明」弹窗并切换到「智能推荐」页面。</li>
+<li><strong>Step 9 自动判断</strong>：在「智能推荐」页面检测「全部应用-区域」，<strong>只要检测到已存在「全部应用」按钮，直接跳过 Step 9 生成等待，直接进入 Step 10</strong>；仅当尚无任何「全部应用」按钮时，才点击「生成更多」并等待验算结果。</li>
+<li>优先点击最下方「全部应用」按钮，条件确认底部水平线区域的「阵容覆盖 -&gt; 确认」，随后返回主界面。</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><strong>分天运行模式 (<code>two_day_mode</code>，默认关闭)</strong>：</p>
+<ul dir="auto">
+<li><strong>第 1 次运行（第 1 天）</strong>：按 <code>prepare</code> 规则执行（Step 1-9 点击「生成更多」触发算队后<strong>不等待</strong> -&gt; Step 12 返回主界面 -&gt; Step 29 返回大世界），当天标记已完成以免重复运行。</li>
+<li><strong>第 2 次运行（第 2 天）</strong>：跨过凌晨 04:00 进入第 2 天后（无论是否跨过第 1 周式舆周五），执行这一次完整挑战并领奖（Step 9 检测到「全部应用」即直接应用配队）；通关后第 3 天起整个 14 天周期均自动跳过，直到第 2 个周五 04:00 危局刷新自动彻底重置。（仅当第 2 天当天未打开脚本或战斗中途失败时，才会在后续同周期首次运行补完这一次战斗。）</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><strong>三首领挑战与荣誉酬赏</strong> (Step 13 - Step 29)：</p>
+<ul dir="auto">
+<li>从左至右优先点击未挑战的 <code>EMPTY</code> 槽位（排除邦布图标 <code>0</code> 噪点干扰），兼容「下一步 / 开始挑战」OR 分支与多轮「是否确认出战？」弹窗。</li>
+<li>进战按住 <code>W</code> 前进并动态检测右上角 Boss 血条（绿色像素或数字 <code>29</code>），出现即停并运行自动战斗。</li>
+<li>全部首领完成后领取左下角「荣誉酬赏」并确认奖励（若已领光则自动关闭奖励窗），返回大世界结束。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">插件配置项（可在客户端设置页调整）</h2><a id="user-content-插件配置项可在客户端设置页调整" class="anchor" aria-label="Permalink: 插件配置项（可在客户端设置页调整）" href="#插件配置项可在客户端设置页调整"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="center">类型</th>
+<th align="center">默认值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>two_day_mode</code></td>
+<td align="center"><code>bool</code></td>
+<td align="center"><code>False</code></td>
+<td align="left"><strong>分天运行模式</strong>（默认关闭）：开启后第 1 天仅触发预处理后返回，第 2 天直接打完并结算</td>
+</tr>
+<tr>
+<td align="left"><code>auto_team</code></td>
+<td align="center"><code>bool</code></td>
+<td align="center"><code>True</code></td>
+<td align="left">是否在挑战前自动执行智能推荐配队（步骤 6-12）</td>
+</tr>
+<tr>
+<td align="left"><code>wait_generate_seconds</code></td>
+<td align="center"><code>int</code></td>
+<td align="center"><code>300</code></td>
+<td align="left">仅当无「全部应用」按钮时，点击生成更多后的最大等待时间（秒）</td>
+</tr>
+<tr>
+<td align="left"><code>walk_duration</code></td>
+<td align="center"><code>float</code></td>
+<td align="center"><code>5.0</code></td>
+<td align="left">进入战斗后向前移动的最大时间（秒，检测到 Boss 血条即提前停止）</td>
+</tr>
+<tr>
+<td align="left"><code>claim_rewards</code></td>
+<td align="center"><code>bool</code></td>
+<td align="center"><code>True</code></td>
+<td align="left">3 关挑战完成后是否领取荣誉酬赏（步骤 26-28）</td>
+</tr>
+<tr>
+<td align="left"><code>auto_battle_config</code></td>
+<td align="center"><code>str</code></td>
+<td align="center"><code>""</code></td>
+<td align="left">指定自动战斗策略名称，留空则跟随全局战斗助手配置</td>
+</tr>
+<tr>
+<td align="left"><code>cycle_anchor_dt</code></td>
+<td align="center"><code>str</code></td>
+<td align="center"><code>"20261120"</code></td>
+<td align="left">双周周五刷新基准日（<code>yyyyMMdd</code>，默认对应周五 04:00 刷新锚点）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">目录结构</h2><a id="user-content-目录结构" class="anchor" aria-label="Permalink: 目录结构" href="#目录结构"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="deadly_assault/
+├── __init__.py               # Python 包标识
+├── const.py                  # APP_ID, APP_NAME, PRIORITY=1220 等常量
+├── factory.py                # 应用工厂 (DeadlyAssaultFactory)
+├── config.py                 # 应用配置 (DeadlyAssaultConfig)
+├── run_record.py             # 14 天双周周期与分天运行状态机
+├── app_setting.py            # 设置入口 (DeadlyAssaultAppSetting)
+├── setting_interface.py      # 客户端设置界面 (DeadlyAssaultSettingInterface)
+├── screens.py                # 画面定义加载与校验
+├── app.py                    # 状态机主逻辑 (DeadlyAssaultApp)
+├── plugin.json               # 插件市场元数据清单
+├── README.md                 # 中文说明文档
+├── screen_info/              # 画面识别区域定义
+└── assets/
+    └── cover.webp            # WebP 封面"><pre lang="text" class="notranslate"><code>deadly_assault/
+├── __init__.py               # Python 包标识
+├── const.py                  # APP_ID, APP_NAME, PRIORITY=1220 等常量
+├── factory.py                # 应用工厂 (DeadlyAssaultFactory)
+├── config.py                 # 应用配置 (DeadlyAssaultConfig)
+├── run_record.py             # 14 天双周周期与分天运行状态机
+├── app_setting.py            # 设置入口 (DeadlyAssaultAppSetting)
+├── setting_interface.py      # 客户端设置界面 (DeadlyAssaultSettingInterface)
+├── screens.py                # 画面定义加载与校验
+├── app.py                    # 状态机主逻辑 (DeadlyAssaultApp)
+├── plugin.json               # 插件市场元数据清单
+├── README.md                 # 中文说明文档
+├── screen_info/              # 画面识别区域定义
+└── assets/
+    └── cover.webp            # WebP 封面
+</code></pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">相关讨论</h2><a id="user-content-相关讨论" class="anchor" aria-label="Permalink: 相关讨论" href="#相关讨论"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>主仓库功能建议：<a href="https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon/issues/3020" data-hovercard-type="issue" data-hovercard-url="/OneDragon-Anything/ZenlessZoneZero-OneDragon/issues/3020/hovercard">OneDragon-Anything/ZenlessZoneZero-OneDragon#3020</a></li>
+</ul>
+</article></div>

@@ -1,0 +1,74 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">降低游戏画质</h1><a id="user-content-降低游戏画质" class="anchor" aria-label="Permalink: 降低游戏画质" href="#降低游戏画质"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">进入游戏后把「设置 → 画面」里的帧率、渲染精度、抗锯齿，以及「设置 → 其他」里的字体选项调到低档，并在第一次执行时把原始档位记下来，供「恢复游戏画质」读取。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">运行前提</h2><a id="user-content-运行前提" class="anchor" aria-label="Permalink: 运行前提" href="#运行前提"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>必须以管理员权限启动一条龙</strong>。游戏进程是管理员权限，普通权限的程序点不动游戏里的任何按钮，会表现成「点了没反应」。</li>
+<li>游戏语言是简体中文。界面识别按中文文字匹配。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">一条龙里的位置</h2><a id="user-content-一条龙里的位置" class="anchor" aria-label="Permalink: 一条龙里的位置" href="#一条龙里的位置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">排序值是 50，写在 <code>factory.py</code> 里（<code>const.py</code> 和 <code>plugin.json</code> 都不放这个字段）。排在最前面，让后面的应用都在低画质下跑。</p>
+<p dir="auto">本插件覆盖了 <code>create_run_record()</code> 返回 <code>None</code>，也就是没有「今天已完成」的记录，一条龙每次运行都会执行它。</p>
+<p dir="auto">装好后它默认是<strong>未启用</strong>状态，需要到一条龙的运行列表里手动勾上。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">设置项</h2><a id="user-content-设置项" class="anchor" aria-label="Permalink: 设置项" href="#设置项"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">在一条龙的运行列表里点本应用右侧的设置按钮，会从右侧滑入一页独立设置界面，四项各一个下拉框，改完即时存进 YAML。</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标帧率</td>
+<td>30</td>
+<td>30 / 60 / 无限制</td>
+</tr>
+<tr>
+<td>目标渲染精度</td>
+<td>0.8</td>
+<td>0.8 / 1.0 / 1.2</td>
+</tr>
+<tr>
+<td>目标抗锯齿</td>
+<td>关闭</td>
+<td>关闭 / TAA / SMAA</td>
+</tr>
+<tr>
+<td>目标字体</td>
+<td>全局细体</td>
+<td>推荐方案 / 全局粗体 / 全局细体</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">选项文字必须和游戏里下拉框的文字一模一样，否则应用会直接报「目标值不在可选项里」。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">原始档位记录</h2><a id="user-content-原始档位记录" class="anchor" aria-label="Permalink: 原始档位记录" href="#原始档位记录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">第一次跑成功时写进插件数据目录 <code>plugin_data/graphics_low/graphics_low_snapshot.yml</code>（<strong>不在实例目录下</strong>）：</p>
+<div class="highlight highlight-source-yaml notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="original_fps: '60'
+original_render_scale: '1.0'
+original_antialias: SMAA
+original_font: 推荐方案
+snapshot_date: '2026-11-02'"><pre><span class="pl-ent">original_fps</span>: <span class="pl-s"><span class="pl-pds">'</span>60<span class="pl-pds">'</span></span>
+<span class="pl-ent">original_render_scale</span>: <span class="pl-s"><span class="pl-pds">'</span>1.0<span class="pl-pds">'</span></span>
+<span class="pl-ent">original_antialias</span>: <span class="pl-s">SMAA</span>
+<span class="pl-ent">original_font</span>: <span class="pl-s">推荐方案</span>
+<span class="pl-ent">snapshot_date</span>: <span class="pl-s"><span class="pl-pds">'</span>2026-11-02<span class="pl-pds">'</span></span></pre></div>
+<p dir="auto"><code>plugin_data/&lt;APP_ID&gt;/</code> 由 <code>ctx.get_plugin_data_dir()</code> 提供：目录只按 APP_ID 分、不带实例号，所有账号共用一份，更新插件代码也不会动它。不用 <code>config/</code>，因为那是主程序的配置区，<code>YamlConfig</code> 固定往那儿写，插件数据和主程序配置会混在一起。</p>
+<p dir="auto">旧版本曾写在 <code>config/graphics_low_snapshot.yml</code>，新版首次打开时迁过来，旧文件保留不删（回退旧版本时那边仍读得到）。</p>
+<p dir="auto">只在 <code>original_fps</code> 为空时写一次，避免第二次跑把低画质当成原始档位覆盖掉。</p>
+<p dir="auto"><code>original_font</code> 比上面三项晚一步写：字体在「其他」页，只有切过去之后才读得到，所以由后面的「记录原始字体」节点单独补记。它同样只在为空时写一次；老版本留下的快照里没有这一项，下次运行会自动补上，补上之前「恢复游戏画质」不会去动字体。</p>
+<p dir="auto"><strong>为什么全局一份</strong>：游戏客户端只有一套全局画质设置。如果按实例各存一份，一条龙顺序跑多个账号时，第二个账号看到自己那份快照是空的，就会把已经调低的档位当成「原始档位」记下来，之后恢复画质恢复的是低画质。</p>
+<p dir="auto">设置页底部有一张「原始档位记录」卡片，显示当前存了什么；点「清空记录」就会把上面五项清空，下次运行重新记录。这一项对所有账号同时生效。</p>
+<p dir="auto">自己的四个目标档位照旧按实例存，在 <code>config/&lt;两位实例号&gt;/one_dragon/graphics_low.yml</code>（如 <code>config/01/one_dragon/graphics_low.yml</code>）。</p>
+<blockquote>
+<p dir="auto"><strong>跨插件契约</strong>：「恢复游戏画质」读的是同一个文件，只更新其中一个插件时，那边的读取要能回落到旧路径，否则会读不到档位、退化成兜底值。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">执行链路</h2><a id="user-content-执行链路" class="anchor" aria-label="Permalink: 执行链路" href="#执行链路"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">传送「录像店 / 房间」 → 回到大世界 → 点左上角「菜单」开暂停菜单 → 点底部「设置」 → 确认停在「画面」页签 → 记录原始档位 → 改帧率 → 改渲染精度 → 改抗锯齿 → 切到「其他」页签 → 记录原始字体 → 改字体选项 → 连点两次返回回到大世界。</p>
+<p dir="auto">游戏里改画质是即时生效的，没有保存按钮，所以链路里没有确认节点。</p>
+<p dir="auto">字体选项那一步不先读当前值再决定点哪个下拉项：游戏里这一栏的当前值只可能是「推荐方案」或「全局粗体」，两种状态下都是「点当前值 → 在下拉框里点全局细体」，所以直接走同一条路径。已经在「全局细体」时读值命中会跳过多余操作。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">坐标说明</h2><a id="user-content-坐标说明" class="anchor" aria-label="Permalink: 坐标说明" href="#坐标说明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>screen.py</code> 里的坐标全是 1080p 下实测的。框架截图时会把任意 16:9 画面拉伸到 1920x1080 再识别，点击时按实际窗口尺寸换算回去，所以 2K / 4K 不用另外适配。16:10 和 21:9 会被非等比拉伸，属于框架既有前提。</p>
+<p dir="auto">「其他」页和「画面」页的行距都是 83，下拉面板的几何也完全一样（选项 y = 行中心 + 76 + 67 × 下标），所以字体那一行只多了一组常量：行中心 479、左侧「其他」页签点击点 (206, 610)。切页签不用 OCR 是因为选中态是深色文字压在亮色药丸上，识别不稳，而页签位置固定；切过去之后靠右侧标签列里能不能读到「字体选项」来确认。</p>
+</article></div>

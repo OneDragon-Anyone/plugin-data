@@ -1,0 +1,520 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">zzzod-plugin-inventory-scan</h1><a id="user-content-zzzod-plugin-inventory-scan" class="anchor" aria-label="Permalink: zzzod-plugin-inventory-scan" href="#zzzod-plugin-inventory-scan"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">仓库扫描器 —— 绝区零一条龙插件：自动翻页扫描仓库中的代理人 / 驱动盘 / 音擎，OCR 识别并导出清单。</p>
+<blockquote>
+<p dir="auto"><strong>原作声明</strong>：仓库扫描器最初由 <strong><a href="https://github.com/kawayiYokami">kawayiYokami</a></strong> 创作——2026-02-05 起，以「feat: 扫描主体」为首的 13 笔提交（扫描主体、一条龙 GUI、数据自动更新、装备在代理人身上、OCR 并发鲁棒性等）构筑了扫描器本体，配套分析器 <a href="https://github.com/kawayiYokami/zzz_optimizer">kawayiYokami/zzz_optimizer</a> 亦为 TA 的作品。本仓库系 2026-10 由 idk500 从一条龙基座迁移出的独立插件形态（迁移、适配与后续维护），原设计的核心功劳归 kawayiYokami。</p>
+</blockquote>
+<ul dir="auto">
+<li>输出目录：<strong>一条龙安装目录</strong>下的 <code>.debug\inventory_exports</code>（例：<code>D:\ZenlessZoneZero-OneDragon\.debug\inventory_exports</code>，不是插件目录；导出成功后自动打开在线分析器网页 zzz.233618.xyz，并弹出文件夹选中 json，把文件拖进网页即可）</li>
+<li>路径约定：本文档其余所有 <code>.debug/...</code> 相对路径（诊断截图等）同样以<strong>一条龙安装目录</strong>为基准</li>
+<li>大仓库提示：每页 36 盘约 1 分钟，2000+ 盘需要半小时以上，日志有 <code>[进度]</code> 行，不是卡死；中途手动停止也会把已扫到的部分数据存为 <code>inventory_partial_*.json</code></li>
+<li>安装：插件管理导入 zip，或待官方 plugin-data 收录后自动同步</li>
+<li>许可：GPL-3.0（衍生自一条龙基座，原作 kawayiYokami，署名保留）</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">运行产物与主仓 Git 干净承诺（v1.4.6 起）</h2><a id="user-content-运行产物与主仓-git-干净承诺v146-起" class="anchor" aria-label="Permalink: 运行产物与主仓 Git 干净承诺（v1.4.6 起）" href="#运行产物与主仓-git-干净承诺v146-起"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">插件识别管线/画面定义由框架硬编码路径加载（必须临时写入一条龙安装目录的 <code>assets/</code>），wiki 图标库与翻译字典在 <code>plugin_data/wiki_data/</code>（不进主仓 assets）。对 git 克隆用户的行为：</p>
+<ul dir="auto">
+<li><strong>进程正常退出</strong>（一条龙正常关闭）自动恢复/删除全部注入文件，<code>git status</code> 回到干净；</li>
+<li><strong>强杀进程</strong>可能残留少量 yml，下次启动插件自动清理；</li>
+<li>插件运行期间（游戏中）注入文件在位属正常现象；</li>
+<li>旧版本（≤1.4.5）注入的残留会在 v1.4.6 首次启动时自动收编清理（含 <code>assets/wiki_data</code> 整体迁移）。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能状态对账（2026-11-06，如实声明）</h2><a id="user-content-功能状态对账2026-11-06如实声明" class="anchor" aria-label="Permalink: 功能状态对账（2026-11-06，如实声明）" href="#功能状态对账2026-11-06如实声明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>驱动盘全量扫描</td>
+<td>✅ 实机验证</td>
+<td>网格扫描+OCR 解析+导出（2026-11-06 官方基线实机）</td>
+</tr>
+<tr>
+<td>代理人攻略页扫描</td>
+<td>✅ 实机验证</td>
+<td>31 角色、等级正确、跳过未获得</td>
+</tr>
+<tr>
+<td>音擎全量扫描</td>
+<td>✅ 实机验证</td>
+<td>74 个音擎入库（key/等级/宿主正确），复用驱动盘扫描器（2026-11-06 实机，含区域自愈修复）</td>
+</tr>
+<tr>
+<td>中断/停止/超时部分结果导出</td>
+<td>✅</td>
+<td>三类数据一起落 <code>inventory_partial_*.json</code>；应用收尾统一兜底（成功已导出则跳过）</td>
+</tr>
+<tr>
+<td>历史结果处理</td>
+<td>独立文件</td>
+<td>每次导出独立时间戳文件，不覆盖不删除旧文件；合并交给导入侧</td>
+</tr>
+<tr>
+<td>套装/角色名翻译</td>
+<td>✅ 实机验证</td>
+<td>dict 型翻译值支持+模糊阈值 0.6 防误吸+3.x 新套装矩阵兜底</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">扫描范围与开关</h2><a id="user-content-扫描范围与开关" class="anchor" aria-label="Permalink: 扫描范围与开关" href="#扫描范围与开关"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">三块内容各自独立，配置在 <code>config/01/one_dragon/inventory_scan.yml</code>：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>开关</th>
+<th>默认</th>
+<th>内容</th>
+<th>单个体耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scan_drive_disk</code></td>
+<td>开</td>
+<td>驱动盘（翻页 + 网格 OCR）</td>
+<td>每页 36 枚约 1 分钟</td>
+</tr>
+<tr>
+<td><code>scan_wengine</code></td>
+<td>开</td>
+<td>音擎（复用驱动盘翻页流程，换解析器）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>scan_agent</code></td>
+<td>开</td>
+<td>代理人（攻略页滚轮逐行 + OCR 名字）</td>
+<td>每个角色约 1 秒</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<blockquote>
+<p dir="auto">代理人扫描依赖 <code>代理人-列表</code>、<code>代理人-信息</code> 两个画面定义，以及 <code>菜单</code> 里的 <code>底部-代理人</code> 入口——这三份在官方基座里没有，由插件自带（<code>inventory_scan/assets/screen_info/</code>）并在启动时按区域名增量合并进工作目录，不动官仓既有定义。
+只想要驱动盘清单的话把 <code>scan_agent</code> 关掉，能省掉一轮菜单跳转。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">代理人扫描怎么认角色</h3><a id="user-content-代理人扫描怎么认角色" class="anchor" aria-label="Permalink: 代理人扫描怎么认角色" href="#代理人扫描怎么认角色"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">从 v1.3.7 起改用<strong>代理人攻略页</strong>（菜单 → 代理人 → 左上角「代理人攻略」）逐行枚举：</p>
+<ul dir="auto">
+<li>左侧是 3 列网格，滚轮滚一格正好推进一行，槽位固定</li>
+<li>点选格子后，右上角 AGENT INFO 显示角色名</li>
+<li>因此<strong>不需要任何角色头像模板</strong>，OCR 名字 + 翻译表模糊匹配就能确定角色身份</li>
+<li>灰色头像表示未获得：右侧「特训方案」按钮位置会变成 <code>EMPTY</code>，插件据此跳过，不会把没抽到的角色算进去</li>
+<li>顶部「独家频段」UP 池区块会先被跳过，从「已拥有」首行开始扫</li>
+</ul>
+<p dir="auto">代价是技能等级、影画（命座）、核心技等级在该页面看不到，导出时这三类字段给默认值；
+等级仍按卡片左下角数字 OCR 识别。需要完整技能数据请回退到 1.3.6 之前的版本。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">环境要求与已知限制</h2><a id="user-content-环境要求与已知限制" class="anchor" aria-label="Permalink: 环境要求与已知限制" href="#环境要求与已知限制"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">从 v1.3.0 起，<strong>点击位置不再依赖颜色识别</strong>：仓库列表是等距固定网格，插件按几何先验生成整页
+点击点，视觉检测只用来校准原点与间距。所以 HDR/滤镜/缩放这类"颜色被改掉"的情况不会再造成
+漏扫，最多让校准退化到默认参数。</p>
+<p dir="auto">仍然有硬依赖的是<strong>界面文字</strong>——画面识别靠 OCR 认字，<code>仓库-驱动仓库</code> 的标题判据区域只有
+94×48 像素，字形被削弱（缩放、超分、锐化）就会影响识别。</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>必须满足</th>
+<th>不满足的后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>游戏语言</td>
+<td>简体中文</td>
+<td>界面标题 OCR 认不出 → 反复打开关闭仓库</td>
+</tr>
+<tr>
+<td>分辨率 / 比例</td>
+<td>1920×1080 或其它 16:9，窗口不裁切</td>
+<td>坐标按 1920×1080 硬编码，只做等比缩放；非 16:9 会整体错位</td>
+</tr>
+<tr>
+<td>HDR</td>
+<td>建议关闭</td>
+<td>影响网格校准精度；检测点太少时退回默认几何（v1.3.0 起不再因此漏扫）</td>
+</tr>
+<tr>
+<td>显卡滤镜 / 数字振动 / 色彩增强 / 夜间护眼 / 显示器 ICC 校色</td>
+<td>建议关闭</td>
+<td>同上，色相饱和度整体偏移，仅影响校准</td>
+</tr>
+<tr>
+<td>游戏内画质 / 亮度 / 对比度 / 滤镜</td>
+<td>默认档位</td>
+<td>UI 边框变淡，校准点变少</td>
+</tr>
+<tr>
+<td>Windows 显示缩放</td>
+<td>100%</td>
+<td>小区域 OCR 降质</td>
+</tr>
+<tr>
+<td>DLSS / 超分 / 锐化</td>
+<td>关闭</td>
+<td>文字边缘发虚，OCR 误识</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">字体粗细不受支持：游戏没有字重设置，但上述缩放或超分会把字形变细变模糊，间接影响 OCR。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">网格定位（v1.3.0）</h3><a id="user-content-网格定位v130" class="anchor" aria-label="Permalink: 网格定位（v1.3.0）" href="#网格定位v130"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>仓库列表实测为 9 列 × 4 行、列距 135、行距 174（1920×1080），插件按此几何生成整页点击点；</li>
+<li>每页重新检测方格，用检到的点<strong>校准</strong>原点与间距：≥4 个点即可拟合，2~3 个点用默认几何，
+0 个点沿用上一页参数；</li>
+<li>拟合出的间距若超出合理区间（列 110<del>170 / 行 145</del>215），判定检测乱掉并退回默认值；</li>
+<li>每格点击前先按中心区域内容占比判空（实测满格 0.29~0.41，阈值 0.12），空槽直接跳过不点击；</li>
+<li>点击后比对右侧详情面板指纹，确认"真的切换了格子"；两次点击仍无变化会记录告警，
+但照常取样，交给内容去重兜底（避免两枚完全同款的盘被误判成空格而漏掉）。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">故障排查</h3><a id="user-content-故障排查" class="anchor" aria-label="Permalink: 故障排查" href="#故障排查"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>大概率原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一直打开关闭仓库</td>
+<td>语言非简体中文，或标题区域 OCR 认不出</td>
+<td>切简体中文；看日志里的 <code>仓库页顶部 OCR</code> 输出确认读到了什么</td>
+</tr>
+<tr>
+<td>扫描条数明显少于仓库总数</td>
+<td>网格校准失败或用错了分辨率</td>
+<td>看日志 <code>[网格]</code> 那行的列数/行数/间距；对照分辨率是否 16:9</td>
+</tr>
+<tr>
+<td>停在翻页不动 / 反复扫同一页</td>
+<td>滚轮未生效或详情面板遮挡列表</td>
+<td>会报「滚轮翻页无效」并给出已识别/未扫数量</td>
+</tr>
+<tr>
+<td>日志出现 <code>点击后详情面板未变化</code></td>
+<td>格子边缘点偏，或与前一枚盘完全同款</td>
+<td>偶发可忽略；成片出现说明分辨率/UI 缩放与默认几何不符</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">扫描前自检（v1.3.0 分级）</h3><a id="user-content-扫描前自检v130-分级" class="anchor" aria-label="Permalink: 扫描前自检（v1.3.0 分级）" href="#扫描前自检v130-分级"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">扫描开始前重测一次方格，并按检测点数分级，不再一律失败：</p>
+<ul dir="auto">
+<li>≥ 8 个点 → 正常；</li>
+<li>4~7 个点 → 告警后继续（几何可拟合，不会漏扫）；</li>
+<li>&lt; 4 个点且仓库标题读到有货 → 判定无法校准网格，中止并保存整屏诊断截图
+<code>.debug/inventory_screenshots/precheck_fail.png</code>；</li>
+<li>读不到仓库总数 → 只告警不拦截（避免 OCR 抖动误伤），空仓库按正常结束处理。</li>
+</ul>
+<p dir="auto">翻页时仍对比滚动前后列表区域的帧差：<strong>画面没动却还有没扫到的内容</strong>时判定滚轮失效并中止，
+不再当成「已到底」静默退出（诊断截图 <code>scroll_no_move.png</code>）。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">驱动盘三应用职责边界（2026-10-28 拍板：维持三个独立应用）</h2><a id="user-content-驱动盘三应用职责边界2026-10-28-拍板维持三个独立应用" class="anchor" aria-label="Permalink: 驱动盘三应用职责边界（2026-10-28 拍板：维持三个独立应用）" href="#驱动盘三应用职责边界2026-10-28-拍板维持三个独立应用"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">扫描、标弃置、拆解是<strong>三个互相独立的应用</strong>，各自可单独触发、单独启停，
+互相之间只通过游戏内状态（仓库余位 / 弃置标记）解耦协作，无代码级调用链：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>应用</th>
+<th>app_id</th>
+<th>职责</th>
+<th>不做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仓库扫描器</td>
+<td><code>inventory_scan</code></td>
+<td>翻页扫描仓库，OCR 导出清单（ZOD 格式 JSON）</td>
+<td>不标记、不拆解（清理节点已于 v1.1.0 移除）</td>
+</tr>
+<tr>
+<td>驱动盘清理标记</td>
+<td><code>disc_cleanup</code>（本仓库第二个插件）</td>
+<td>逐盘判定并<strong>打弃置标记</strong>（可逆）</td>
+<td>不拆解；余位充足时整轮跳过</td>
+</tr>
+<tr>
+<td>驱动盘拆解</td>
+<td><code>drive_disc_dismantle</code>（框架内置应用）</td>
+<td>前往拆解画面，拆解<strong>已弃置</strong>的盘（也可切品质模式）</td>
+<td>不判定好坏，规格见下节</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">典型协作链路（手动按需串）：<code>disc_cleanup</code> 标记 → <code>drive_disc_dismantle</code> 拆解 →
+<code>inventory_scan</code> 重扫对账。单应用反复触发方法见 <code>tools/elevated/SINGLE_APP_RUNBOOK.md</code>
+（<code>-a/--app</code> 参数或 <code>run_app_once.ps1</code>）。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">驱动盘清理标记（disc_cleanup）——判定规则 v2</h2><a id="user-content-驱动盘清理标记disc_cleanup判定规则-v2" class="anchor" aria-label="Permalink: 驱动盘清理标记（disc_cleanup）——判定规则 v2" href="#驱动盘清理标记disc_cleanup判定规则-v2"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">与扫盘器解耦的独立应用（同仓库并列插件包，安装后各自出现在应用列表，可单独启停）。</p>
+<p dir="auto"><strong>核心判定律（用户拍板）：套装效果需求 × 主词条错配 = 废盘</strong>，而非主词条黑名单：</p>
+<ul dir="auto">
+<li>套装按效果分 4 类：输出（吃攻击/双暴）、异常（吃精通/异常积蓄）、击破（吃冲击力/失衡）、
+辅助防御（吃生命/防御/能量）；每类在 4/5/6 号位有各自的"死主词条"矩阵
+（1/2/3 号主词条固定，不参与判定）。例：双爆输出套装 × 防御主词条 = 废；
+其镜像同样成立（辅助套 × 攻击主词条 = 废）。</li>
+<li>R1：主词条 ∈ 该套装类型的死词条集合，且未装备、未满级（L15 永不自动标记）。</li>
+<li>R2：主词条有效但副词条潜力耗尽——仅 L12+ 且 4 条副词条全部为低价值（hp/def 系）。
+低级盘保留升级翻盘空间，不做副词条判定。</li>
+<li>未知套装一律保留（fail-safe）并计数上报；争议口径（如异常套 6 号位 def_/hp_）按有效处理。</li>
+<li>矩阵内置默认 + 支持配置文件 <code>config/disc_cleanup_rules.yml</code> 增量覆盖
+（set_type / dead_matrix / r2_min_level），新套装、新角色只改配置不动代码。</li>
+<li>锁定盘不做视觉检测（后续可加锁按钮模板匹配）：游戏对锁定盘拒绝弃置操作，且弃置标记可逆。</li>
+<li>指纹去重：执行时实时重扫仓库逐盘匹配，同指纹盘可互换，翻页重叠自动去重。</li>
+<li>余位 ≥ <code>capacity_free_min</code>（默认 200）自动跳过整轮清理；弃置标记可逆，实际拆解由
+<code>drive_disc_dismantle</code> 应用执行（游戏单次拆解上限 300 件，存量大会自动分多轮）。</li>
+<li>配置项：<code>probe_mode</code>（探测模式，只存样本绝不标记，默认开）、<code>mark_limit</code>（单轮标记上限）、
+<code>capacity_free_min</code>（余位门槛）。</li>
+<li>依赖：需与 <code>inventory_scan</code> 插件同时安装（复用其驱动盘 OCR 解析模块）。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">驱动盘拆解（drive_disc_dismantle）——运行规格书</h2><a id="user-content-驱动盘拆解drive_disc_dismantle运行规格书" class="anchor" aria-label="Permalink: 驱动盘拆解（drive_disc_dismantle）——运行规格书" href="#驱动盘拆解drive_disc_dismantle运行规格书"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<blockquote>
+<p dir="auto">应用本体在主仓 <code>src/zzz_od/application/drive_disc_dismantle/</code>，不在本插件仓库。本节记录它作为三应用之一的行为规格，
+用于配置核对、排障和改动前对表。2026-10-29 对照代码与实跑日志核对。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">1. 职责与边界</h3><a id="user-content-1-职责与边界" class="anchor" aria-label="Permalink: 1. 职责与边界" href="#1-职责与边界"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一句话</td>
+<td>把「已弃置」或「指定品质及以下」的驱动盘批量拆解成强化材料</td>
+</tr>
+<tr>
+<td>app_id</td>
+<td><code>drive_disc_dismantle</code>（框架内置应用，非插件）</td>
+</tr>
+<tr>
+<td>进一条龙链</td>
+<td>是（<code>DEFAULT_GROUP=True</code>，<code>_group.yml</code> 里 <code>enabled: true</code> 才执行）</td>
+</tr>
+<tr>
+<td>单应用运行</td>
+<td><code>OneDragon-Launcher.exe -a drive_disc_dismantle</code>（见 <code>tools/elevated/SINGLE_APP_RUNBOOK.md</code>）</td>
+</tr>
+<tr>
+<td>执行频次</td>
+<td>每个游戏日 1 次：<code>config/01/app_run_record/drive_disc_dismantle.yml</code> 有当日记录即跳过</td>
+</tr>
+<tr>
+<td>不做的事</td>
+<td>不判定盘好坏（判据在 <code>disc_cleanup</code>）、不改弃置标记、不碰锁定盘、不碰已装备盘</td>
+</tr>
+<tr>
+<td>可逆性</td>
+<td><strong>拆解不可逆</strong>（盘消失、产出强化材料）；弃置标记本身可逆，真正销毁发生在本应用</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">2. 输入：两种选择模式（配置在 <code>config/01/one_dragon/drive_disc_dismantle.yml</code>）</h3><a id="user-content-2-输入两种选择模式配置在-config01one_dragondrive_disc_dismantleyml" class="anchor" aria-label="Permalink: 2. 输入：两种选择模式（配置在 config/01/one_dragon/drive_disc_dismantle.yml）" href="#2-输入两种选择模式配置在-config01one_dragondrive_disc_dismantleyml"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>取值</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dismantle_abandon</code></td>
+<td><code>true</code> / <code>false</code>（默认 false）</td>
+<td><code>true</code> = 点「全选已弃置」，只拆<strong>带弃置标记</strong>的盘</td>
+</tr>
+<tr>
+<td><code>dismantle_level</code></td>
+<td><code>B</code> / <code>A及以下</code>（默认）/ <code>S及以下</code></td>
+<td>仅 <code>dismantle_abandon=false</code> 时生效，点对应品质按钮，拆该品质及以下<strong>未弃置</strong>的盘</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul dir="auto">
+<li>两项同时配置时以 <code>dismantle_abandon=true</code> 为准（代码先判弃置分支）。</li>
+<li>品质按钮按游戏语义向下包含：选「S及以下」= B + A + S 全选。</li>
+<li>本机日常配置：<code>dismantle_abandon: true</code> + <code>dismantle_level: S及以下</code>。弃置模式是推荐用法——好坏判定留在 <code>disc_cleanup</code>，
+拆解侧只执行「已经判定过的结果」，两个应用的责任边界不重叠。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">3. 执行流程（12 个节点，失败边已标注）</h3><a id="user-content-3-执行流程12-个节点失败边已标注" class="anchor" aria-label="Permalink: 3. 执行流程（12 个节点，失败边已标注）" href="#3-执行流程12-个节点失败边已标注"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>#</th>
+<th>节点</th>
+<th>动作</th>
+<th>边界处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>开始前返回</td>
+<td>委托 <code>BackToNormalWorld</code> 回到大世界</td>
+<td>入口幂等，任何界面进入都能起步</td>
+</tr>
+<tr>
+<td>2</td>
+<td>前往分解画面</td>
+<td>导航到「仓库-驱动仓库-驱动盘拆解」</td>
+<td>逐级点：菜单 → 仓库 → TAB-驱动盘 → 按钮-拆解</td>
+</tr>
+<tr>
+<td>3</td>
+<td>快速选择</td>
+<td>点「按钮-快速选择」开筛选弹窗</td>
+<td><code>success_wait=2</code>：弹窗动画未完成时后续点击会被吞</td>
+</tr>
+<tr>
+<td>4</td>
+<td>重置筛选</td>
+<td>点「按钮-快速选择-重置」</td>
+<td>本节点不做成功判定，点击后直接流转</td>
+</tr>
+<tr>
+<td>5</td>
+<td>选择弃置</td>
+<td>弃置模式点「按钮-全选已弃置」；品质模式点「按钮-{品质}」</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>检查可拆数量</td>
+<td>OCR「文本-符合条件数量」读 N</td>
+<td>N=0 → 等 1.5s 复查 → 仍 0 返回 <code>无可拆盘</code>；弹窗已自动关闭也判 <code>无可拆盘</code>；最多重试 5 次</td>
+</tr>
+<tr>
+<td>7</td>
+<td>快速选择确认</td>
+<td>点「按钮-快速选择-确认」</td>
+<td>成功边和失败边都接到节点 8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>点击拆解</td>
+<td>点「按钮-拆解」</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>点击拆解确认</td>
+<td>点「按钮-拆解-确认」</td>
+<td>失败边直达节点 11（可能没有需要拆的）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>确认获得</td>
+<td>点「道具处理-获得」的「按钮-确认」</td>
+<td>失败边直达节点 11</td>
+</tr>
+<tr>
+<td>11</td>
+<td>返回驱动仓库</td>
+<td>有标题 → 点通用「返回」；无标题 → 先点「按钮-快速选择-关闭」关掉残留弹窗</td>
+<td>最多重试 5 次；<code>无可拆盘</code> 状态也收口到这里</td>
+</tr>
+<tr>
+<td>12</td>
+<td>返回大世界</td>
+<td>委托 <code>BackToNormalWorld</code></td>
+<td>执行结束</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">4. 硬性约束（每条都是实机踩过的坑，改动前必读）</h3><a id="user-content-4-硬性约束每条都是实机踩过的坑改动前必读" class="anchor" aria-label="Permalink: 4. 硬性约束（每条都是实机踩过的坑，改动前必读）" href="#4-硬性约束每条都是实机踩过的坑改动前必读"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li><strong>顺序必须是「重置 → 选择 → 读数量」，不能颠倒。</strong> 游戏会持久化快速选择弹窗上次的勾选状态，会话重启后
+「全选已弃置」丢失会让数量读数恒为 0（误跳过）；残留的未弃置区勾选还可能在确认时误选正常盘。重置后读数只反映
+本次点击，行为确定。</li>
+<li><strong>快速选择点完必须等 2 秒再点弹窗内的按钮</strong>（弹窗开启动画期间点击会被吞，2026-10-27 诊断出 0/300 选中）。</li>
+<li><strong>数量读 0 不能立刻判跳过</strong>：数量行刷新有异步延迟，等 1.5 秒复查一次，仍为 0 才判无可拆。</li>
+<li><strong>数量行必须用多行 OCR</strong>：<code>single_line</code> 会丢掉行尾的橙色数字，导致恒读 0。</li>
+<li><strong>弹窗自动关闭 = 0 盘</strong>：游戏在无可拆内容时会自己关掉弹窗，这时不要继续找「确认」按钮。</li>
+<li><strong>无可拆盘时弹窗可能还开着</strong>：返回节点必须先识别残留弹窗并点 X，否则会被挡住找不到标题。</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">5. 结果与运行记录</h3><a id="user-content-5-结果与运行记录" class="anchor" aria-label="Permalink: 5. 结果与运行记录" href="#5-结果与运行记录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>成功出口状态有二：正常拆解完成（返回画面状态名）、<code>无可拆盘</code>（<code>STATUS_NO_DISC</code>）。日志里靠状态名区分是否真的拆了东西。</li>
+<li>运行记录写 <code>config/01/app_run_record/drive_disc_dismantle.yml</code>（<code>run_status</code> / <code>dt</code> / <code>run_time</code>）；当日再触发会被直接跳过。</li>
+<li>通知：<code>NEED_NOTIFY=True</code>，<code>返回驱动仓库</code> 节点挂了「当前节点成功」通知。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">6. 安全边界</h3><a id="user-content-6-安全边界" class="anchor" aria-label="Permalink: 6. 安全边界" href="#6-安全边界"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>边界</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单次上限 300 件</td>
+<td>画面标题 <code>驱动盘拆解[n/300]</code> 是游戏硬上限；存量超过 300 需要多轮（换个游戏日，或手动单应用运行）</td>
+</tr>
+<tr>
+<td>锁定盘</td>
+<td>游戏拒绝对锁定盘执行弃置，因此锁定盘根本不会带弃置标记；标记侧另有视觉锁定保护（匹配「开锁」图标，匹配不到一律按锁定跳过）做双保险</td>
+</tr>
+<tr>
+<td>已装备盘</td>
+<td>依赖游戏「显示已装备」开关默认 OFF，不在选择范围内——这是<strong>外部前提</strong>，不是代码保证</td>
+</tr>
+<tr>
+<td>仓库余位门槛</td>
+<td>拆解侧<strong>不设</strong>余位门槛。门槛（默认 200）在 <code>disc_cleanup</code> 侧，避免「为了腾空间反而误拆」</td>
+</tr>
+<tr>
+<td>全量品质模式</td>
+<td>若把 <code>dismantle_abandon</code> 关掉且选「S及以下」，等于拆掉所有未弃置低级盘，<strong>没有标记环节兜底</strong>——日常不要这么配</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">7. 三应用协作契约</h3><a id="user-content-7-三应用协作契约" class="anchor" aria-label="Permalink: 7. 三应用协作契约" href="#7-三应用协作契约"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>唯一接口 = 游戏内弃置标记</strong>：无代码级调用、无中间文件、无状态共享。</li>
+<li>推荐顺序：<code>disc_cleanup</code> 标记 → <code>drive_disc_dismantle</code> 拆解 → <code>inventory_scan</code> 重扫对账。</li>
+<li><strong>幂等</strong>：无弃置盘时整轮约 20 秒结束（实跑 2026-10-29 14:13:53 → 14:14:14），不点击拆解、不产生任何材料变化，重复触发无副作用。</li>
+<li>顺序反了不会出错，只会白跑一轮（拆解先跑 → 本轮新标记的盘要等下次拆解）。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">8. 观测与对账</h3><a id="user-content-8-观测与对账" class="anchor" aria-label="Permalink: 8. 观测与对账" href="#8-观测与对账"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>日志关键字：<code>快速选择符合条件的驱动盘数量: N</code>（正常）/ <code>快速选择符合条件的驱动盘数量为 0 跳过拆解</code>（空转）。</li>
+<li>诊断截图：<code>.debug/dismantle_debug/count_screen.png</code>（读数量瞬间的弹窗画面，专用于排查「标记了却读 0」）。</li>
+<li>对账口径：拆解前后仓库标题余位数 + <code>inventory_scan</code> 重扫条数，两者差应等于本轮实际拆解量；
+单次拆到 300 时说明撞上限，需安排下一轮。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">9. 已知限制</h3><a id="user-content-9-已知限制" class="anchor" aria-label="Permalink: 9. 已知限制" href="#9-已知限制"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>一次运行只拆一轮（受 300 上限），存量特别大时依赖多轮累积。</li>
+<li>不统计产出材料、不校验拆解收益，只保证「按选择条件拆完」。</li>
+<li>拆解确认弹窗（画面文档里的子态③）尚未建档（<code>docs/game/screens/驱动盘拆解.md</code> 标注「待补」）；
+游戏改动该弹窗时，须先补画面档案再改模板，不要凭截图猜坐标。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">导出数据与配套分析器</h2><a id="user-content-导出数据与配套分析器" class="anchor" aria-label="Permalink: 导出数据与配套分析器" href="#导出数据与配套分析器"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">「导出完整数据」会在输出目录生成 <code>inventory_&lt;时间戳&gt;.json</code>（ZOD 格式，dbVersion 2，含驱动盘 / 音擎 / 代理人清单）。导出前自动做全局指纹去重（翻页重叠不产生重复条目）。</p>
+<p dir="auto">导出的 JSON 可导入在线分析器 / 配装优化器（旧版内置界面的「分析网站」按钮同款）：</p>
+<ul dir="auto">
+<li><strong><a href="https://zzz.233618.xyz/" rel="nofollow">Zenless Optimizer（在线分析器）</a></strong> —— 绝区零优化器：在「驱动盘」页导入 JSON，即可按角色 / 队伍计算最优驱动盘组合。推荐来自 @Usagi-wusaqi。</li>
+<li><strong><a href="https://github.com/kawayiYokami/zzz_optimizer">kawayiYokami/zzz_optimizer（优化器源码）</a></strong> —— 分析器的 GitHub 仓库，使用问题可到此处反馈。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">推荐工具（友链支持）</h2><a id="user-content-推荐工具友链支持" class="anchor" aria-label="Permalink: 推荐工具（友链支持）" href="#推荐工具友链支持"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong><a href="https://www.workbuddy.cn/events/invite?inviteCode=bz944mufovr" rel="nofollow">WorkBuddy</a></strong> —— 腾讯出品的全场景 AI 工作台，本插件的设计、编码、测试与发版流程均在其 AI 助手协助下完成。</li>
+<li><strong><a href="https://zcode.z.ai/invite/F9M8N3LD" rel="nofollow">ZCode</a></strong> —— 智谱 GLM 编程助手，本项目的代码生成与重构主力。</li>
+<li><strong><a href="https://kimi-bot.com/activities/zh-cn/invite/share?scenario=subscribe&amp;from=share_poster&amp;invitation_code=VFU7S5" rel="nofollow">Kimi</a></strong> —— Moonshot AI 助手，长文档阅读与资料调研好帮手。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">遇到问题？推荐 AI 自助排查 + 社区协作</h2><a id="user-content-遇到问题推荐-ai-自助排查--社区协作" class="anchor" aria-label="Permalink: 遇到问题？推荐 AI 自助排查 + 社区协作" href="#遇到问题推荐-ai-自助排查--社区协作"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">本项目由 AI 协作开发，同样推荐你用 AI 自主解决问题，把维护精力留给真正的疑难：</p>
+<ol dir="auto">
+<li><strong>AI 自助排查</strong>：把运行日志（<code>config/&lt;实例&gt;/log/log.txt</code>）与现象描述投喂给顺手的 AI 助手（WorkBuddy / ZCode / Kimi 均可，见上方友链），大多数环境与配置问题都能直接定位解决。</li>
+<li><strong>提交 Issue</strong>：AI 排查无法解决时再提 issue，请附运行日志、复现步骤，条件允许附录屏；标题带环境信息（基座版本 / 插件版本 / 游戏窗口分辨率）能显著加快定位。</li>
+<li><strong>欢迎本地验证过的 PR</strong>：修复类 PR 请先本地实测通过，描述中附验证环境与运行日志片段；由 AI 协助完成的修复同样欢迎，注明验证结论即可。</li>
+</ol>
+</article></div>

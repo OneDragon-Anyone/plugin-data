@@ -1,0 +1,61 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">危局强袭战-预处理 (Deadly Assault Prepare)</h1><a id="user-content-危局强袭战-预处理-deadly-assault-prepare" class="anchor" aria-label="Permalink: 危局强袭战-预处理 (Deadly Assault Prepare)" href="#危局强袭战-预处理-deadly-assault-prepare"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">《绝区零》一条龙（ZZZOD）「危局强袭战」前置预处理插件，专为消除智能推荐配队约 5 分钟的干等时间而设计。</p>
+<blockquote>
+<p dir="auto">🤝 需搭配全量插件使用：<a href="https://github.com/PoorKid1112/zzz-deadly-assault">危局强袭战 (<code>deadly_assault</code>)</a><br>
+配合原理：本插件在一条龙开头触发「生成更多」后立刻返回；全量版在运行到配队指引 Step 9 时只要检测到已存在「全部应用」按钮，就会自动跳过生成与等待，直接执行 Step 10 应用阵容并挑战！<br>
+💡 若更倾向单插件分两天执行（第 1 天预处理、第 2 天再战斗），也可直接在「危局强袭战」全量插件中开启 <code>分天运行模式</code> 而无需安装本插件。</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">设计思路与执行流程</h2><a id="user-content-设计思路与执行流程" class="anchor" aria-label="Permalink: 设计思路与执行流程" href="#设计思路与执行流程"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">在「一条龙」中默认以高优先级（<code>PRIORITY = 60</code>）排在日常开头运行：</p>
+<ol dir="auto">
+<li><strong>入场预检</strong> (Step 1 - Step 6)：
+<ul dir="auto">
+<li>自动导航进入「快捷手册 - 作战 -&gt; 危局强袭战（试炼）」，传送进入危局主界面。</li>
+<li>扫描下方 3 个首领槽位：若均无 <code>EMPTY</code> 且已有成绩，判定本周期已打完，直接跳过配队并返回大世界。</li>
+</ul>
+</li>
+<li><strong>触发配队算队（不等待）</strong> (Step 7 - Step 9)：
+<ul dir="auto">
+<li>打开「配队指引」，自动关闭可能出现的「规则说明」弹窗，切换至「智能推荐」。</li>
+<li>点击「生成更多」触发后台配队验算后<strong>立即结束等待</strong>，让后续一条龙日常（清体力、每周日常、零号空洞等）与后台算队并行。</li>
+</ul>
+</li>
+<li><strong>退出主界面</strong> (Step 12, Step 29)：
+<ul dir="auto">
+<li>返回危局主界面并退回大世界，让后续一条龙日常顺畅衔接，轮到「危局强袭战」全量插件时直接应用结果并开打。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">双周运行判断与状态共享</h2><a id="user-content-双周运行判断与状态共享" class="anchor" aria-label="Permalink: 双周运行判断与状态共享" href="#双周运行判断与状态共享"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>14 天双周周五 04:00 交替机制</strong>：遵循危局与式舆每周五 04:00 交替刷新的周期规则，式舆刷新周保持完成状态并自动跳过，直到下一期危局刷新再重置。</li>
+<li><strong>跨插件共享逻辑</strong>：
+<ul dir="auto">
+<li>本插件完成后仅标记自身预处理已完成，<strong>绝不会阻挡</strong>后续「危局强袭战」主插件挑战；</li>
+<li>若「危局强袭战」本周期已完成完整挑战与领奖，本插件会自动检测到并在本周期内同步跳过，避免重复进图。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">插件配置项</h2><a id="user-content-插件配置项" class="anchor" aria-label="Permalink: 插件配置项" href="#插件配置项"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="center">类型</th>
+<th align="center">默认值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>cycle_anchor_dt</code></td>
+<td align="center"><code>str</code></td>
+<td align="center"><code>"20261120"</code></td>
+<td align="left">双周周五刷新基准日（<code>yyyyMMdd</code>，默认对应周五 04:00 刷新锚点）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+</article></div>
