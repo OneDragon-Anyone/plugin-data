@@ -122,6 +122,24 @@ python mys_checkin/mys_login.py status    <span class="pl-c"><span class="pl-c">
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">更新记录</h2><a id="user-content-更新记录" class="anchor" aria-label="Permalink: 更新记录" href="#更新记录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
 <ul dir="auto">
 <li>
+<p dir="auto"><strong>0.4.2</strong>：<code>plugin.json</code> 摘要与 README 更新记录对齐 0.3.x/0.4.x 实际能力（扫码登录、全自动续签）</p>
+</li>
+<li>
+<p dir="auto"><strong>0.4.1</strong>：修复跳过路径误入失败协助节点——「今日已完成」跳过时误报「子进程超时或启动失败」并中断一条龙；失败协助只在真正失败时进入，失败汇总也落盘</p>
+</li>
+<li>
+<p dir="auto"><strong>0.4.0</strong>：全自动续签——移植内核上游（Maratrain/DailyCheckIn <code>8329e74</code>）stoken 驱动网页端扫码链路（scanQRLogin+confirmQRLogin 程序自扫），cookie_token 过期自动续期免人工，适配 2026-12 官方停用兑换接口（-464）；device_fp 改服务器签发并缓存；请求重试日志脱敏 stoken/cookie</p>
+</li>
+<li>
+<p dir="auto"><strong>0.3.3</strong>：请求重试日志脱敏（异常 URL 曾带 stoken 全文落盘，违反隐私铁律）</p>
+</li>
+<li>
+<p dir="auto"><strong>0.3.2</strong>：修复扫码卡片被框架定高 50px 裁剪、二维码显示成横条无法扫（卡片单独加高 240）</p>
+</li>
+<li>
+<p dir="auto"><strong>0.3.1</strong>：修复设置页打不开（<code>FluentIcon.TIMER</code> 在当前 qfluentwidgets 不存在）；GUI 新增扫码登录卡片（人工兜底）；内核识别兑换接口退役码（-464/-5300/1002）不再无效重试；扫码改 miyoushe web 通道直接下发 cookie_token_v2；修复 device_id 为空导致请求头失效</p>
+</li>
+<li>
 <p dir="auto"><strong>0.2.0</strong>：新增 GUI 设置页（<code>mys_checkin_app_setting.py</code> + <code>mys_checkin_setting_interface.py</code>）：一条龙列表内直接手机号验证码登录/退出登录、勾选签到游戏、开关米游币打卡；号码不落盘不进配置，登录与配置复用同一 vendored 内核。2026-11-08 实机验证通过（入口：一条龙运行 → 米游社签到卡片右侧齿轮）</p>
 </li>
 <li>
