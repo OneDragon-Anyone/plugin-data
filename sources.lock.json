@@ -173,7 +173,7 @@
   "inventory_scan": {
     "repoId": 1432190207,
     "repo": "idk500/zzzod-plugin-inventory-scan",
-    "maxVersionCode": 34,
+    "maxVersionCode": 35,
     "releases": {
       "v1.0.0": {
         "version": "1.0.0",
@@ -1084,6 +1084,43 @@
           },
           "apps": []
         }
+      },
+      "v1.5.0": {
+        "version": "1.5.0",
+        "versionCode": 35,
+        "commit": "380cae86c399f08074d475d4a0b0ebdc8285e9e7",
+        "assetId": "RA_kwDOVV18_84xTunV",
+        "assetName": "inventory_scan.zip",
+        "size": 519722,
+        "sha256": "5f1c118c2e7f67528acf4f5bdcb7b081dbf50479f0b4cdb65101e5260aae9708",
+        "verifiedAt": "2026-12-03T14:18:26.039Z",
+        "hasAppSetting": true,
+        "cover": "inventory_scan-35.webp",
+        "manifest": {
+          "id": "inventory_scan",
+          "name": "仓库扫描器",
+          "summary": "自动翻页扫描仓库中的代理人/驱动盘/音擎并 OCR 导出清单（输出到 plugin_data/inventory_scan/exports，导出后自动打开文件夹并选中 json；大仓库有进度日志，中断也会存部分数据）。可导入在线分析器 zzz.233618.xyz。原作 kawayiYokami（基座内置扫描器），本插件为其独立迁移维护版。",
+          "cover": "assets/ui/cover.webp",
+          "version": "1.5.0",
+          "versionCode": 35,
+          "author": {
+            "name": "idk500",
+            "url": "https://github.com/idk500"
+          },
+          "homepage": "https://github.com/idk500/zzzod-plugin-inventory-scan",
+          "risk": [
+            "automation",
+            "ocr",
+            "filesystem",
+            "network",
+            "process"
+          ],
+          "compatibility": {
+            "minAppVersion": "0.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          }
+        }
       }
     },
     "rejected": {},
@@ -1115,7 +1152,7 @@
       "cbf508a9bc74904b4d2d5e9e2638cd858a1827c018c7ad5a0b4eac8758e82a52",
       "ebb1ebb349cba2106d674ffad448db9db0452a96ff8daf947fe5d0660b970888"
     ],
-    "readmeCommit": "1bb7d01004a5303d4612f15c6ede80d4cfaca42f"
+    "readmeCommit": "380cae86c399f08074d475d4a0b0ebdc8285e9e7"
   },
   "bagel": {
     "repoId": 1440859224,
