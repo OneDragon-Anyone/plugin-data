@@ -1,0 +1,263 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">养成材料规划（<code>cultivate_planner</code>）</h1><a id="user-content-养成材料规划cultivate_planner" class="anchor" aria-label="Permalink: 养成材料规划（cultivate_planner）" href="#养成材料规划cultivate_planner"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon">ZenlessZoneZero-OneDragon</a> 第三方插件及配套浏览器脚本猫（ScriptCat）采集器。</p>
+<p dir="auto">在浏览器官方养成指南页完成两步采集导出代理人练度、专属音擎与背包库存 JSON，导入插件后可<strong>纯离线核算</strong>多代理人材料净缺口与副本刷取排期，并无损写入 OneDragon 的 <strong>「体力计划」</strong> 与 <strong>「恶名狩猎」</strong>。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">核心特性</h2><a id="user-content-核心特性" class="anchor" aria-label="Permalink: 核心特性" href="#核心特性"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>纯离线架构、无本地端口监听、不保存 Cookie</strong>
+<ul dir="auto">
+<li>插件本体不包含任何网络请求或账号登录逻辑（仅声明 <code>clipboard</code> 剪贴板读取与 <code>filesystem</code> 本地快照导入/计划配置写入权限）；</li>
+<li>数据采集在本地浏览器官方养成指南页完成，导出快照仅包含练度、音擎目录与材料数量，不含任何 Cookie 或敏感凭据。</li>
+</ul>
+</li>
+<li><strong>左右双栏采集器与顺序接力交互（v0.4.0）</strong>
+<ul dir="auto">
+<li>右下角宽版左右双栏浮窗（窄屏自动切换为上下结构）：左栏提供 2×2 账号摘要、两阶段实时进度追踪器与清晰顺序接力的双主按钮，右栏全高独立滚动展示「代理人练度一览」（属性、特性、影画、等级/突破上限、核心技、5 项基础普通技、专属音擎状态及采集进度标签）；</li>
+<li><strong>步骤 1（采集快照数据）</strong>：单次点击自动串联「读取账号/全量代理人练度/音擎仓库 → 全量采集全部已拥有代理人的核心材料映射与真实背包库存」，导出时间戳携带本地时区偏移；</li>
+<li><strong>步骤 2（复制快照 JSON）</strong>：采集完成后自动升格为首要主按钮，点击在有效用户手势内稳定写入剪贴板（亦提供「下载 JSON 文件」兜底）；无需在浏览器端逐个勾选，筛选与勾选规划全部交由插件端处理。</li>
+</ul>
+</li>
+<li><strong>精确离线逐级消耗引擎与专属音擎策略</strong>
+<ul dir="auto">
+<li>内置经游戏数据核验的绝区零逐级消耗表（代理人 S/A 级 <code>1→60</code>、普通技 <code>1→12</code>、核心技 <code>0→F</code>、音擎 S/A/B 级 <code>0→60</code>）；</li>
+<li>默认策略为 <strong>「仅核算已持有专属音擎（含仓库未装备）」</strong>，并支持在插件内随时切换其他策略：
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>专属音擎状态</th>
+<th>默认策略处理方式</th>
+<th>界面状态标注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已持有且已装备专属音擎</td>
+<td>按当前装备等级与仓库匹配改装阶段核算至目标等级</td>
+<td><code>专武·已装</code></td>
+</tr>
+<tr>
+<td>仓库已持有但未装备（空槽或装备其他音擎）</td>
+<td>自动采用仓库中该专属音擎的最高 <code>(level, promotes)</code> 作为起点核算</td>
+<td><code>专武·仓库</code></td>
+</tr>
+<tr>
+<td>未持有专属音擎</td>
+<td>默认跳过音擎消耗，避免为过渡音擎安排体力</td>
+<td><code>未持有专武</code></td>
+</tr>
+<tr>
+<td>手动指定 / 切换策略</td>
+<td>支持切换「优先已持有专属音擎，未持有则采用当前装备」「始终采用当前装备音擎」或在配置弹窗指定音擎</td>
+<td>切换后自动重算</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+</li>
+</ul>
+</li>
+<li><strong>勾选式目标管理、双排程策略与可拖拽顺位工作台</strong>
+<ul dir="auto">
+<li>导入快照后自动全量同步全部代理人至 <strong>「培养目标」</strong>，无需手动添加或删除代理人；</li>
+<li>提供互斥视图筛选胶囊（<code>已拥有</code> / <code>S 级</code> / <code>A 级</code> / <code>待培养</code> / <code>已勾选</code> / <code>已达标</code> / <code>未拥有</code>）与快捷勾选（<code>只选 S 级</code> / <code>只选 A 级</code> / <code>仅选未满级</code> / <code>全选</code> / <code>取消全选</code>）；</li>
+<li>支持两种排程策略即时切换：
+<ul dir="auto">
+<li><strong>合并总算（按副本优先级）</strong>：汇总全部已勾选代理人需求后统一扣除一次背包库存，按副本优先级统一排程；</li>
+<li><strong>按代理人顺位（逐位完成）</strong>：按自定义培养顺位（如 <code>A → C → B</code>）串行扣减共享库存并分段输出，优先完成前序代理人目标；通过 <strong>「培养顺位摘要条」</strong> 与 <strong>「已勾选」拖拽顺位工作台</strong> 支持拖拽卡片、置顶/上移/下移与重置默认顺位（取消勾选、切页或重新导入快照均完整保留既有顺位）；</li>
+</ul>
+</li>
+<li><strong>「刷本计划」</strong> 在合并模式下按副本关卡聚合展示拆卡排期与绿/蓝/紫/高维/周本彩色品阶缺口徽章；在顺位模式下按阶段分组展示本段电量、累计毕业天数与丁尼沉底状态，写入时与预览 1:1 一致完整输出全部拆卡条目；全面适配浅色与深色双主题。</li>
+</ul>
+</li>
+<li><strong>多代理人联合核算、通用资源沉底与安全无损写入</strong>
+<ul dir="auto">
+<li>全部已勾选代理人统一扣除一次真实背包库存；顺位模式下采用低阶材料按需最小合成与刷本余料结转，确保双模式总电量与总卡数数学守恒；</li>
+<li><strong>通用资源沉底策略（顺位模式生效）</strong>：与「是否纳入丁尼/经验书」开关正交，默认 <strong>「仅丁尼全局沉底」</strong>（待全部顺位代理人硬材料完成后在队尾统一核算总丁尼，避免过早消耗体力刷取活动常赠丁尼），亦支持切换「丁尼与经验全局沉底」或「跟随代理人（角色内沉底）」；</li>
+<li>低阶富余材料按 <code>3:1</code> 自动向上合成抵扣高阶需求（支持「保守单向 3 合 1」与「官方双向折算」切换）；</li>
+<li>实战模拟室按期望中值或保守下界换算卡数，并自动拆分为 <code>5 卡 + 余卡</code> 组合以节省电量；</li>
+<li>恶名狩猎全账号共享每周 3 次免费额度，并支持三态 <strong>「深度追猎范围」</strong>（<code>关闭（仅使用每周免费额度）</code> / <code>仅首位待培养代理人</code> / <code>全部已勾选代理人</code>）；</li>
+<li>通过 <code>plan_id</code> 托管插件写入的条目，更新计划时精准替换旧托管项，<strong>完整保留手动配置的驱动盘或其他计划</strong>；写入前自动检测未更新快照下的已执行进度（弹出确认防误清零）及 OneDragon「每日重置计划次数」设置冲突。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">快速安装</h2><a id="user-content-快速安装" class="anchor" aria-label="Permalink: 快速安装" href="#快速安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第一步：安装浏览器配套采集脚本（支持远程安装与自动更新）</h3><a id="user-content-第一步安装浏览器配套采集脚本支持远程安装与自动更新" class="anchor" aria-label="Permalink: 第一步：安装浏览器配套采集脚本（支持远程安装与自动更新）" href="#第一步安装浏览器配套采集脚本支持远程安装与自动更新"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>在浏览器安装 <strong><a href="https://docs.scriptcat.org/" rel="nofollow">ScriptCat（脚本猫）</a></strong> 或 <strong>Tampermonkey</strong> 扩展。</li>
+<li>打开以下链接安装脚本（脚本已内置 <code>@updateURL</code> 与 <code>@downloadURL</code>，后续版本更新时脚本管理器会自动检测）：
+<ul dir="auto">
+<li><strong>GitHub Raw 直链（推荐）</strong>：<br>
+<a href="https://raw.githubusercontent.com/lonelyman0108/zzzod-plugin-cultivate-planner/main/userscript/zzz-onedragon-cultivate-exporter.user.js" rel="nofollow">安装 zzz-onedragon-cultivate-exporter.user.js</a></li>
+<li><strong>jsDelivr CDN 备用链</strong>：<br>
+<a href="https://cdn.jsdelivr.net/gh/lonelyman0108/zzzod-plugin-cultivate-planner@main/userscript/zzz-onedragon-cultivate-exporter.user.js" rel="nofollow">备用安装链接（jsDelivr）</a></li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p dir="auto">若浏览器直接以纯文本方式打开链接而未唤起安装界面，请确认已启用脚本管理器扩展，或在扩展管理页选择「从链接导入」并粘贴上方任意一条 <code>.user.js</code> 链接。</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第二步：安装 OneDragon 插件</h3><a id="user-content-第二步安装-onedragon-插件" class="anchor" aria-label="Permalink: 第二步：安装 OneDragon 插件" href="#第二步安装-onedragon-插件"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">插件不依赖任何额外第三方包，兼容 OneDragon 源码版与 RuntimeLauncher EXE 打包版。任选以下一种方式：</p>
+<div class="markdown-heading" dir="auto"><h4 class="heading-element" dir="auto">方式 A：下载 Release ZIP 通过界面导入（推荐）</h4><a id="user-content-方式-a下载-release-zip-通过界面导入推荐" class="anchor" aria-label="Permalink: 方式 A：下载 Release ZIP 通过界面导入（推荐）" href="#方式-a下载-release-zip-通过界面导入推荐"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>前往本仓库 <a href="https://github.com/lonelyman0108/zzzod-plugin-cultivate-planner/releases">Releases</a> 下载最新 <code>cultivate_planner.zip</code>。</li>
+<li>打开 OneDragon → <strong>「插件 → 插件管理 → 导入 ZIP」</strong>，选择 <code>cultivate_planner.zip</code> 完成安装。</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h4 class="heading-element" dir="auto">方式 B：手动复制插件目录</h4><a id="user-content-方式-b手动复制插件目录" class="anchor" aria-label="Permalink: 方式 B：手动复制插件目录" href="#方式-b手动复制插件目录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">下载源码后，将仓库内的 <strong><code>cultivate_planner/</code></strong> 目录复制到 OneDragon 根目录下的 <code>plugins/</code> 中：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="&lt;OneDragon根目录&gt;/plugins/cultivate_planner/
+├── plugin.json
+├── __init__.py
+├── const.py
+├── factory.py
+└── ..."><pre lang="text" class="notranslate"><code>&lt;OneDragon根目录&gt;/plugins/cultivate_planner/
+├── plugin.json
+├── __init__.py
+├── const.py
+├── factory.py
+└── ...
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h4 class="heading-element" dir="auto">方式 C：开发模式 Git 克隆（便于通过 <code>git pull</code> 更新）</h4><a id="user-content-方式-c开发模式-git-克隆便于通过-git-pull-更新" class="anchor" aria-label="Permalink: 方式 C：开发模式 Git 克隆（便于通过 git pull 更新）" href="#方式-c开发模式-git-克隆便于通过-git-pull-更新"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cd &lt;OneDragon根目录&gt;\plugins\.dev
+git clone https://github.com/lonelyman0108/zzzod-plugin-cultivate-planner.git"><pre>cd <span class="pl-k">&lt;</span>OneDragon根目录<span class="pl-k">&gt;</span>\plugins\.dev
+git clone https:<span class="pl-k">//</span><span class="pl-c1">github.com</span><span class="pl-k">/</span>lonelyman0108<span class="pl-k">/</span>zzzod<span class="pl-k">-</span>plugin<span class="pl-k">-</span>cultivate<span class="pl-k">-</span>planner.git</pre></div>
+<blockquote>
+<p dir="auto">注意：OneDragon 插件扫描器出于安全会跳过符号链接（symlink），请勿使用 <code>mklink</code> 软链接挂载插件目录。</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">使用流程（3 步）</h2><a id="user-content-使用流程3-步" class="anchor" aria-label="Permalink: 使用流程（3 步）" href="#使用流程3-步"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li><strong>在官方养成指南页完成两步采集</strong>
+<ul dir="auto">
+<li>在浏览器打开绝区零官方养成指南页并登录账号：
+<ul dir="auto">
+<li>国服：<code>https://act.mihoyo.com/zzz/gt/character-builder-h/index.html</code></li>
+<li>国际服：<code>https://act.hoyolab.com/zzz/gt/character-builder-h/index.html</code></li>
+</ul>
+</li>
+<li>点击页面右下角 <strong>「采集至 OneDragon」</strong> 悬浮按钮打开左右双栏采集面板：
+<ol dir="auto">
+<li>点击左栏步骤 1 <strong>「采集快照数据」</strong>，脚本自动串联读取全部代理人练度与音擎仓库，并全量采集全部已拥有代理人的核心材料映射与真实背包库存（右栏实时更新每张代理人卡片与采集状态）；</li>
+<li>采集完成后，点击左栏已激活的步骤 2 <strong>「复制快照 JSON」</strong> 写入剪贴板（也可点击 <strong>「下载 JSON 文件」</strong> 保存本地）。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>导入 OneDragon 插件并勾选培养目标</strong>
+<ul dir="auto">
+<li>打开 OneDragon → <strong>「应用运行 → 添加「养成材料规划」→ 点击齿轮」</strong>（或「插件管理 → 养成材料规划 → 设置」）；</li>
+<li>点击右上角 <strong>「从剪贴板导入」</strong>（或 <strong>「导入文件 / 粘贴」</strong>），插件自动全量同步全部代理人；</li>
+<li>在 <strong>「培养目标」</strong> 分页中，使用快捷勾选（<code>只选 S 级</code> / <code>只选 A 级</code> / <code>仅选未满级</code> / <code>全选</code> / <code>取消全选</code>）、视图筛选胶囊、行内复选框与 <strong>「配置目标」</strong> 弹窗调整计划，在 <strong>「刷本计划」</strong> 与 <strong>「材料缺口」</strong> 分页核对关卡缺口与电量预估。</li>
+</ul>
+</li>
+<li><strong>写入一条龙计划</strong>
+<ul dir="auto">
+<li>点击右上角 <strong>「写入计划」</strong>，切回 <strong>「一条龙 → 体力计划 / 恶名狩猎」</strong> 即可查看同步后的任务条目。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">仓库结构</h2><a id="user-content-仓库结构" class="anchor" aria-label="Permalink: 仓库结构" href="#仓库结构"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">遵循 <a href="https://github.com/OneDragon-Anyone/plugin-template">OneDragon-Anyone/plugin-template</a> 官方插件仓库规范：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="zzzod-plugin-cultivate-planner/
+├── .github/workflows/
+│   ├── validate.yml                 # PR / Push 自动执行官方插件规范与 ZIP 校验
+│   └── release.yml                  # 推送 v* tag 自动打包 cultivate_planner.zip 并发布 Release
+├── cultivate_planner/               # 插件本体（目录名 == APP_ID == plugin.json.id）
+│   ├── plugin.json                  # 插件元数据与权限声明（risk: [&quot;clipboard&quot;, &quot;filesystem&quot;]）
+│   ├── __init__.py
+│   ├── const.py                     # 插件身份与运行行为常量
+│   ├── factory.py                   # ApplicationFactory 注册入口
+│   ├── app.py                       # 离线重算与写入一条龙应用节点
+│   ├── app_setting.py               # AppSettingProvider (SettingType.INTERFACE)
+│   ├── config.py                    # 应用级策略配置持久化
+│   ├── bridge/                      # OneDragon 计划同进程同步 &amp; 本地快照存储
+│   ├── core/                        # 离线逐级消耗引擎、快照解析、多代理人核算与拆卡
+│   ├── data/                        # 绝区零全材料 → OneDragon 副本坐标映射表
+│   └── ui/                          # PySide6 Fluent 双主题样式、分页规划界面与对话框
+├── userscript/
+│   └── zzz-onedragon-cultivate-exporter.user.js  # 配套两步式浏览器采集脚本（支持远程安装与自动更新）
+├── scripts/
+│   └── preview_ui.py                # 独立 PySide6 双主题界面预览与无头截图脚本
+├── tests/                           # 离线消耗、专属音擎策略、副本坐标、计划同步、无头 UI 与文案回归单测
+├── LICENSE                          # MIT License
+└── README.md"><pre lang="text" class="notranslate"><code>zzzod-plugin-cultivate-planner/
+├── .github/workflows/
+│   ├── validate.yml                 # PR / Push 自动执行官方插件规范与 ZIP 校验
+│   └── release.yml                  # 推送 v* tag 自动打包 cultivate_planner.zip 并发布 Release
+├── cultivate_planner/               # 插件本体（目录名 == APP_ID == plugin.json.id）
+│   ├── plugin.json                  # 插件元数据与权限声明（risk: ["clipboard", "filesystem"]）
+│   ├── __init__.py
+│   ├── const.py                     # 插件身份与运行行为常量
+│   ├── factory.py                   # ApplicationFactory 注册入口
+│   ├── app.py                       # 离线重算与写入一条龙应用节点
+│   ├── app_setting.py               # AppSettingProvider (SettingType.INTERFACE)
+│   ├── config.py                    # 应用级策略配置持久化
+│   ├── bridge/                      # OneDragon 计划同进程同步 &amp; 本地快照存储
+│   ├── core/                        # 离线逐级消耗引擎、快照解析、多代理人核算与拆卡
+│   ├── data/                        # 绝区零全材料 → OneDragon 副本坐标映射表
+│   └── ui/                          # PySide6 Fluent 双主题样式、分页规划界面与对话框
+├── userscript/
+│   └── zzz-onedragon-cultivate-exporter.user.js  # 配套两步式浏览器采集脚本（支持远程安装与自动更新）
+├── scripts/
+│   └── preview_ui.py                # 独立 PySide6 双主题界面预览与无头截图脚本
+├── tests/                           # 离线消耗、专属音擎策略、副本坐标、计划同步、无头 UI 与文案回归单测
+├── LICENSE                          # MIT License
+└── README.md
+</code></pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">常见问题（FAQ）</h2><a id="user-content-常见问题faq" class="anchor" aria-label="Permalink: 常见问题（FAQ）" href="#常见问题faq"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>新版本刚上线的 BOSS 材料提示「暂未映射副本」如何处理？</strong>
+<ul dir="auto">
+<li>插件严格校验副本坐标与 OneDragon <code>compendium_data.yml</code> 一致，防止写入未收录关卡导致运行异常；未收录材料会在顶部核算提示中列出并自动跳过写入。</li>
+<li>若需提前自定义补充映射，可在 <code>&lt;OneDragon根目录&gt;/plugin_data/cultivate_planner/custom_material_map.json</code> 中覆盖添加。</li>
+</ul>
+</li>
+<li><strong>为什么 3 影画 / 5 影画代理人显示的技能等级比游戏内面板低 2 / 4 级？</strong>
+<ul dir="auto">
+<li>官方详情接口返回的技能等级包含影画 <code>+2/+4</code> 加成，实际升级消耗依据基础技能等级 <code>1~12</code> 计算。插件默认自动剥离影画加成，可在「核算与写入设置」中按需开关。</li>
+</ul>
+</li>
+<li><strong>为什么采集过程需要约 1 秒/位代理人的耗时？</strong>
+<ul dir="auto">
+<li>采集阶段 1 通过批量接口快速同步全部代理人与仓库音擎；但阶段 2 获取每位代理人核心技对应的专业挑战室高维数据、恶名狩猎材料映射及实时背包库存需通过 <code>avatar_calc</code> 逐一查询。脚本采用低频串行请求（约 1 秒/位）以符合官方频率限制，避免触发风控校验。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">本地开发与发版</h2><a id="user-content-本地开发与发版" class="anchor" aria-label="Permalink: 本地开发与发版" href="#本地开发与发版"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# 运行全部单元测试（需同级目录存在 ZenlessZoneZero-OneDragon 源码）
+QT_QPA_PLATFORM=offscreen PYTHONPATH=.:../ZenlessZoneZero-OneDragon/src pytest -v tests
+
+# 代码规范检查与脚本语法检查
+ruff check cultivate_planner scripts tests
+node --check userscript/zzz-onedragon-cultivate-exporter.user.js
+
+# 启动独立 PySide6 界面预览（--demo 内置示例，--live 加载 .poc_cache/live_snapshot.json，--schedule aggregate|sequential，--theme light|dark）
+python scripts/preview_ui.py --demo --schedule sequential --theme light
+python scripts/preview_ui.py --demo --schedule sequential --theme dark"><pre><span class="pl-c"><span class="pl-c">#</span> 运行全部单元测试（需同级目录存在 ZenlessZoneZero-OneDragon 源码）</span>
+QT_QPA_PLATFORM=offscreen PYTHONPATH=.:../ZenlessZoneZero-OneDragon/src pytest -v tests
+
+<span class="pl-c"><span class="pl-c">#</span> 代码规范检查与脚本语法检查</span>
+ruff check cultivate_planner scripts tests
+node --check userscript/zzz-onedragon-cultivate-exporter.user.js
+
+<span class="pl-c"><span class="pl-c">#</span> 启动独立 PySide6 界面预览（--demo 内置示例，--live 加载 .poc_cache/live_snapshot.json，--schedule aggregate|sequential，--theme light|dark）</span>
+python scripts/preview_ui.py --demo --schedule sequential --theme light
+python scripts/preview_ui.py --demo --schedule sequential --theme dark</pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">发布新版本（GitHub Actions 自动构建 <code>cultivate_planner.zip</code>）</h3><a id="user-content-发布新版本github-actions-自动构建-cultivate_plannerzip" class="anchor" aria-label="Permalink: 发布新版本（GitHub Actions 自动构建 cultivate_planner.zip）" href="#发布新版本github-actions-自动构建-cultivate_plannerzip"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>递增 <a href="cultivate_planner/plugin.json">cultivate_planner/plugin.json</a> 中的 <code>version</code> 与 <code>versionCode</code>（<code>versionCode</code> 必须严格递增）；若更新了采集脚本，同步递增 <code>userscript/zzz-onedragon-cultivate-exporter.user.js</code> 中的 <code>@version</code>。</li>
+<li>提交代码并推送对应 tag：
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git tag v0.1.0
+git push origin main --tags"><pre>git tag v0.1.0
+git push origin main --tags</pre></div>
+</li>
+<li>GitHub Actions 的 <code>Release Plugin</code> 工作流会自动执行官方校验、打包 <code>cultivate_planner.zip</code> 并创建 GitHub Release。</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">开源协议</h2><a id="user-content-开源协议" class="anchor" aria-label="Permalink: 开源协议" href="#开源协议"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">基于 <a href="LICENSE">MIT License</a> 开源。本项目为第三方社区插件，与米哈游（miHoYo / HoYoverse）无官方关联。</p>
+</article></div>
