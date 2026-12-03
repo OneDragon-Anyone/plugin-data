@@ -4361,5 +4361,84 @@
     },
     "rejected": {},
     "readmeCommit": "d8d4bb23a65ff6c7ca52f881abe667518d61c9e6"
+  },
+  "account_record": {
+    "repoId": 1481016654,
+    "repo": "kinggod899/zzz-account-record",
+    "maxVersionCode": 2,
+    "releases": {
+      "v0.1.0": {
+        "version": "0.1.0",
+        "versionCode": 1,
+        "commit": "8a29543d52891b1d853c018ecb25f2e3ec3148be",
+        "assetId": "RA_kwDOWEaFTs4xEGKq",
+        "assetName": "account_record.zip",
+        "size": 72127,
+        "sha256": "98c94c9371cd858deaa5c9fb42a673f6e5c8e0954877200095c8e07a8e5c44cf",
+        "verifiedAt": "2026-12-03T03:26:33.764Z",
+        "hasAppSetting": true,
+        "cover": "account_record-1.webp",
+        "manifest": {
+          "id": "account_record",
+          "name": "账号资产记录",
+          "summary": "每天记录绝区零的丁尼、菲林、母带与可抽次数，把菲林折算成抽数后推送通知；可选记录月卡剩余天数，低于设定天数时额外警告并在桌面留下提醒窗口。",
+          "version": "0.1.0",
+          "versionCode": 1,
+          "author": {
+            "name": "kinggod899",
+            "url": "https://github.com/kinggod899"
+          },
+          "homepage": "https://github.com/kinggod899/zzz-account-record",
+          "risk": [
+            "automation",
+            "ocr",
+            "process"
+          ],
+          "compatibility": {
+            "minAppVersion": "2.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          },
+          "cover": "assets/cover.webp"
+        }
+      },
+      "v0.1.1": {
+        "version": "0.1.1",
+        "versionCode": 2,
+        "commit": "5894958c4463ad3186e137cd90d16a5b47860033",
+        "assetId": "RA_kwDOWEaFTs4xLuLR",
+        "assetName": "account_record.zip",
+        "size": 72673,
+        "sha256": "add80a21c9ae44db6dcc9e471e3347c942e7dd447563a4c3e47d5e5696e07845",
+        "verifiedAt": "2026-12-03T03:26:33.764Z",
+        "hasAppSetting": true,
+        "cover": "account_record-2.webp",
+        "manifest": {
+          "id": "account_record",
+          "name": "账号资产记录",
+          "summary": "每天记录绝区零的丁尼、菲林、母带与可抽次数，把菲林折算成抽数后推送通知；可选记录月卡剩余天数，低于设定天数时额外警告并在桌面留下提醒窗口。",
+          "version": "0.1.1",
+          "versionCode": 2,
+          "author": {
+            "name": "kinggod899",
+            "url": "https://github.com/kinggod899"
+          },
+          "homepage": "https://github.com/kinggod899/zzz-account-record",
+          "risk": [
+            "automation",
+            "ocr",
+            "process"
+          ],
+          "compatibility": {
+            "minAppVersion": "2.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          },
+          "cover": "assets/cover.webp"
+        }
+      }
+    },
+    "rejected": {},
+    "readmeCommit": "5894958c4463ad3186e137cd90d16a5b47860033"
   }
 }
