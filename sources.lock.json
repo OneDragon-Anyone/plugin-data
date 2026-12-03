@@ -1120,7 +1120,7 @@
   "bagel": {
     "repoId": 1440859224,
     "repo": "Cora093/zzz-bagel-plugin",
-    "maxVersionCode": 17,
+    "maxVersionCode": 18,
     "releases": {
       "v0.1.0": {
         "version": "0.1.0",
@@ -1751,6 +1751,41 @@
           },
           "cover": "assets/cover.webp"
         }
+      },
+      "v0.7.0": {
+        "version": "0.7.0",
+        "versionCode": 18,
+        "commit": "aaab4aceb3eaa7e4e08d35b0bc7e9aa4e9fc610f",
+        "assetId": "RA_kwDOVeHEWM4xGCL3",
+        "assetName": "bagel.zip",
+        "size": 1248383,
+        "sha256": "26fe191eefcfcd4e445dc8297beea1e558331dc634adc2c2cd391ff114a94b80",
+        "verifiedAt": "2026-12-03T02:28:57.638Z",
+        "hasAppSetting": true,
+        "cover": "bagel-18.webp",
+        "manifest": {
+          "id": "bagel",
+          "name": "贝果计划",
+          "summary": "贝果计划自动跑刀：按自录路线跑图、收集物品、清理仓库并结算的完整自动化流程。",
+          "version": "0.7.0",
+          "versionCode": 18,
+          "author": {
+            "name": "Cora、kawayiYokami、ShadowLemoon、PoorKid1112、RRRR623、wusaqi、Ada、A-nony-mous、kinggod899",
+            "url": "https://github.com/kawayiYokami"
+          },
+          "homepage": "https://github.com/Cora093/zzz-bagel-plugin",
+          "risk": [
+            "automation",
+            "ocr",
+            "filesystem"
+          ],
+          "compatibility": {
+            "minAppVersion": "0.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          },
+          "cover": "assets/cover.webp"
+        }
       }
     },
     "rejected": {},
@@ -1766,7 +1801,7 @@
       "1:20827b979b38d41de94d9c27fe42ea5e7d08ddb69f4bcc44af5ccd555a756758",
       "1:8ef11a40b85192753d297e21acfd1000d32354754ae2b6f1042a9ddb6b5e20de"
     ],
-    "readmeCommit": "b7864122dbd8f88ff8a4a97e7076d518f7270542"
+    "readmeCommit": "aaab4aceb3eaa7e4e08d35b0bc7e9aa4e9fc610f"
   },
   "battery_exchange": {
     "repoId": 1440879046,
