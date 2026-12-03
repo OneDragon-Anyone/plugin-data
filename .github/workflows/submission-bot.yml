@@ -5,7 +5,10 @@ on:
     types: [opened, edited, reopened]
   issue_comment:
     types: [created]
-  pull_request_target:
+  # 2026-12-02 起 GitHub 对公开仓默认禁止 pull_request_target 启动工作流。
+  # 另一条路是配 Actions 策略放行，代价是仓库侧多维护一份配置。
+  # 这个收尾只处理本仓的 submission 分支，用不上它的特权，换事件更省事。
+  pull_request:
     types: [closed]
 
 permissions:
