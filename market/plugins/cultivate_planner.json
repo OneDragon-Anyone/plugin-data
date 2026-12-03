@@ -2,7 +2,10 @@
   "id": "cultivate_planner",
   "repo": "lonelyman0108/zzzod-plugin-cultivate-planner",
   "repoId": 1480824734,
-  "tags": [],
+  "tags": [
+    "日常",
+    "工具"
+  ],
   "extraRisk": [],
   "status": "listed",
   "pinned": false,
