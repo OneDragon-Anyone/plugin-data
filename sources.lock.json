@@ -4693,5 +4693,49 @@
     },
     "rejected": {},
     "readmeCommit": "191f906dc78b47fc3684550b5fd5a06f67d99bc2"
+  },
+  "affinity_helper": {
+    "repoId": 1484555765,
+    "repo": "kongmingxiao/zzz-affinity-helper",
+    "maxVersionCode": 1,
+    "releases": {
+      "v0.1.0": {
+        "version": "0.1.0",
+        "versionCode": 1,
+        "commit": "7b6763483dfb25445fac88ae6aa517005e99385e",
+        "assetId": "RA_kwDOWHyF9c4x2P1c",
+        "assetName": "affinity_helper.zip",
+        "size": 313587,
+        "sha256": "f35cf4b7e1b4b7dbe0e5ce31e4c99884e635e8936f899e151a5458f33ce44c54",
+        "verifiedAt": "2026-12-05T12:24:03.543Z",
+        "hasAppSetting": true,
+        "cover": "affinity_helper-1.webp",
+        "manifest": {
+          "id": "affinity_helper",
+          "name": "好感度助手",
+          "summary": "自动跑好感度：好感度对话按规则表选选项，手机里自动邀约与密友同行；支持先查满好感跳过、指定角色与地区、头像认人。",
+          "version": "0.1.0",
+          "versionCode": 1,
+          "author": {
+            "name": "kongmingxiao",
+            "url": "https://github.com/kongmingxiao"
+          },
+          "homepage": "https://github.com/kongmingxiao/zzz-affinity-helper",
+          "risk": [
+            "automation",
+            "ocr",
+            "filesystem"
+          ],
+          "compatibility": {
+            "minAppVersion": "0.0.0",
+            "minCoreApiVersion": 1,
+            "python": ">=3.11"
+          },
+          "cover": "assets/cover.webp"
+        }
+      }
+    },
+    "rejected": {},
+    "readmeCommit": "7b6763483dfb25445fac88ae6aa517005e99385e"
   }
 }
